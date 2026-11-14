@@ -101,7 +101,7 @@ export const useViewport = () =>
 
   const isThin = (w?: number) => width.value <= (w ?? 900);
   const isShort = (h: number) => height.value <= h;
-  const toPx = (remAmount: number) => remAmount * rem.value;
+  const remToPx = (remAmount: number) => remAmount * rem.value;
 
   /** Desktop first (window.width <= options.key) */
   const selectFrom = <T>(fallback: T, options: Record<number, T>) =>
@@ -143,7 +143,7 @@ export const useViewport = () =>
   return {
     width, height, rem, vh, headerHeight,
     isTouch, isMobile, isMobileOrTouch, isDesktop,
-    isThin, isShort, toPx,
+    isThin, isShort, remToPx,
     selectFrom, select,
   };
 };

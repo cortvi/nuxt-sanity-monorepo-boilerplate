@@ -22,7 +22,7 @@ useGsap({
     trigger = ScrollTrigger.create({
       trigger: root.value,
       start: 'top bottom+=100',
-      ...onceUnlessDev,
+      ...ONCE_UNLESS_DEV,
       onLeaveBack: () => innerState.value = false,
       onEnter: () => innerState.value = true,
     });

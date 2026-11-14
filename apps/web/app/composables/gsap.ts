@@ -17,9 +17,23 @@ export const useGsap = (options: {
   sources?: WatchSource | WatchSource[]
 }) =>
 {
-  const ctx = {
-    value: undefined as (gsap.Context | undefined),
-    revert: () => ctx.value && ctx.value.revert(),
+  // Separate contexts, so reverting one callback doesn't undo the other's state:
+  let mountCtx: gsap.Context | undefined;
+  let readyCtx: gsap.Context | undefined;
+
+  const createContext = (
+    previous: gsap.Context | undefined,
+    callback: gsap.ContextFunc,
+    scope: HTMLElement
+  ) =>
+  {
+    previous?.revert();
+    return gsap.context(callback, scope);
+  };
+  const revert = () =>
+  {
+    mountCtx?.revert();
+    readyCtx?.revert();
   };
 
 
@@ -37,8 +51,7 @@ export const useGsap = (options: {
       watch(sources, () =>
       {
         if (!options.scope.value) return;
-        if (ctx.value) ctx.value.add(options.onMount!, options.scope.value);
-        else ctx.value = gsap.context(options.onMount!, options.scope.value);
+        mountCtx = createContext(mountCtx, options.onMount!, options.scope.value);
       }, {
         flush: 'post',
         immediate: true,
@@ -48,10 +61,7 @@ export const useGsap = (options: {
     else onMounted(() =>
     {
       if (!options.scope.value) return;
-      ctx.value = gsap.context(
-        ctx => options.onMount?.(ctx),
-        options.scope.value
-      );
+      mountCtx = createContext(mountCtx, options.onMount!, options.scope.value);
     });
   }
 
@@ -71,8 +81,7 @@ export const useGsap = (options: {
     watch(sources, () =>
     {
       if (!options.scope.value || !isRevealed.value) return;
-      if (ctx.value) ctx.value.add(options.onReady!, options.scope.value);
-      else ctx.value = gsap.context(options.onReady, options.scope.value);
+      readyCtx = createContext(readyCtx, options.onReady!, options.scope.value);
     }, {
       flush: 'post',
       immediate: true,
@@ -82,10 +91,10 @@ export const useGsap = (options: {
 
   // Cleanup on scope change:
   watch(options.scope, () => {
-    if (!options.scope.value) ctx.revert();
+    if (!options.scope.value) revert();
   });
-  onUnmounted(ctx.revert);
+  onUnmounted(() => revert());
 
 
-  return ctx;
+  return { revert };
 };
