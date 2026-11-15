@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
+    "@sanity/client": "^7.27.0",
     "eslint": "^10.14.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.71.2"

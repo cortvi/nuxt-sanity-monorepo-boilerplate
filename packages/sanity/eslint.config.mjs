@@ -4,6 +4,7 @@ import baseConfig from '@repo/eslint-config';
 
 
 export default [
+  { ignores: ['types.ts'] },
   ...tseslint.configs.recommended,
   ...baseConfig,
   {

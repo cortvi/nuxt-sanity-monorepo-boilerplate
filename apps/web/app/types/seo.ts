@@ -1,4 +1,4 @@
-import type { SETTINGS_QUERY_RESULT } from './sanity';
+import type { SETTINGS_QUERY_RESULT } from '@repo/sanity';
 
 
 export type SanitySeoDefault = NonNullable<SETTINGS_QUERY_RESULT>['seo'];

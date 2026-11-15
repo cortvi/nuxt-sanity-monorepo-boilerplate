@@ -13,6 +13,6 @@ export default defineCliConfig({
   typegen: {
     enabled: true,
     path: '../web/app/**/*.{ts,vue}',
-    generates: '../web/app/types/sanity.ts',
+    generates: '../../packages/sanity/types.ts',
   },
 });

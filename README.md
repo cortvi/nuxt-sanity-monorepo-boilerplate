@@ -34,6 +34,7 @@ packages/
 - `api.ts`: `apiVersion`, used by the Nuxt module and Studio clients
 - `locales.ts`: `locales` (`id`, `title`, `language`) and `defaultLocale`, the single source for Nuxt i18n and the Studio's localized fields
 - `seo.ts`: `siteName`, `titleToken`, `fallbackTitleFormat` and `formatTitle`, shared by the web app and the Studio title preview (see [SEO](#seo))
+- `types.ts`: the TypeGen output (generated, do not edit), re-exported as types only; see [Queries and types](#queries-and-types)
 
 Queries can interpolate its constants: TypeGen resolves the imports and inlines them. Keep interpolated values as plain string literals or template literals, since TypeGen can't evaluate function calls or member access.
 
@@ -105,7 +106,7 @@ To add a locale:
 
 ## Queries and types
 
-GROQ queries live in `apps/web/app/queries/` and are wrapped in `defineQuery` (imported from `groq`) so TypeGen picks them up. Reusable pieces live in `fragments.ts` as plain `/* groq */` strings (not `groq`-tagged, or TypeGen would parse them as queries). Each query needs a unique variable name; its result type is generated as `<NAME>_RESULT` in `apps/web/app/types/sanity.ts`, which is committed so the web app type-checks without running the Studio.
+GROQ queries live in `apps/web/app/queries/` and are wrapped in `defineQuery` (imported from `groq`) so TypeGen picks them up. Reusable pieces live in `fragments.ts` as plain `/* groq */` strings (not `groq`-tagged, or TypeGen would parse them as queries). Each query needs a unique variable name; its result type is generated as `<NAME>_RESULT` in `packages/sanity/types.ts`, which is committed so the web app type-checks without running the Studio. Import the types from `@repo/sanity` (e.g. `import type { HOME_QUERY_RESULT } from '@repo/sanity';`). TypeGen scans the web app for queries and writes into the shared package (see `typegen` in `apps/cms/sanity.cli.ts`).
 
 Types regenerate automatically while the Studio dev server runs. Run `pnpm typegen` after changing schemas or queries without it.
 
@@ -153,10 +154,10 @@ To start a Nuxt-only project, remove the Studio and the Sanity wiring, then flat
 - Run `pnpm --filter web remove @nuxtjs/sanity @repo/sanity @sanity/client @sanity/image-url @sanity/browserslist-config groq`
 - In `apps/web/nuxt.config.ts`, delete the `@repo/sanity` import, the `NUXT_SANITY_PROJECT_ID` check, the `'@nuxtjs/sanity'` module and the `sanity` block, write the site `name` inline and the i18n `locales` and `defaultLocale` inline (e.g. `locales: [{ code: 'en', name: 'English', language: 'en-GB' }]`)
 - In `apps/web/app/composables/page-meta.ts`, replace the `formatTitle` import with a local title format (e.g. `` `${title} — Site` ``) and drop `titleFormat` and `ignoreFormat` (also from `apps/web/app/types/seo.ts`) if the project doesn't need them
-- Delete `apps/web/app/queries/`, `apps/web/app/types/sanity.ts` and `apps/web/app/utils/sanity.ts`
+- Delete `apps/web/app/queries/` and `apps/web/app/utils/sanity.ts`
 - In `apps/web/app/components/media-asset.vue`, remove the Sanity branch of `toImageUrl` (the `isSanityImageUrl`/`toSanityImageUrl` lines, `source` from the destructuring and from the missing-URL check); in `apps/web/app/types/components/media-asset.ts`, remove `source` and the `@sanity/image-url` import. DatoCMS and plain URLs keep working
 - In `apps/web/app/app.vue` and `apps/web/app/pages/index.vue`, remove the query and pass static data to `usePageMeta`
-- Remove the `NUXT_SANITY_*` lines from `apps/web/.env.example` and `apps/web/.env`, and the `app/types/sanity.ts` ignore from `apps/web/eslint.config.mjs`
+- Remove the `NUXT_SANITY_*` lines from `apps/web/.env.example` and `apps/web/.env`
 
 ### 2. Flatten to a single repo
 

@@ -22,7 +22,7 @@ Run with `pnpm --filter web <script>`, or from this folder with `pnpm <script>`.
 ## What's included
 
 - **Nuxt modules**: `@nuxt/eslint`, `@nuxt/fonts`, `@nuxt/hints`, `@nuxt/icon`, `@nuxtjs/i18n`, `@nuxtjs/sanity`, `@nuxtjs/sitemap`
-- **Sanity**: GROQ queries in `app/queries/`, generated types in `app/types/sanity.ts`, `composeSanitySeo` for SEO data, and Sanity image support in `<MediaAsset>`
+- **Sanity**: GROQ queries in `app/queries/`, generated types in `@repo/sanity` (`packages/sanity/types.ts`), `composeSanitySeo` for SEO data, and Sanity image support in `<MediaAsset>`
 - **GSAP**: ScrollTrigger and ScrollSmoother (client plugin and composables; ScrollTo and other addons stubbed for opt-in)
 - **Page transitions**: global middleware with loader and site state
 - **SCSS**: variables, typography mixins, breakpoints, and component styles with auto-imported partials
@@ -44,7 +44,7 @@ app/
 ├── pages/               # Routes (index = home)
 ├── plugins/             # GSAP client plugin
 ├── queries/             # GROQ queries (defineQuery)
-├── types/               # Shared TypeScript types (sanity.ts is generated)
+├── types/               # Shared TypeScript types (Sanity types live in @repo/sanity)
 └── utils/               # Helpers (incl. Sanity image URLs and composeSanitySeo)
 i18n/                    # Locale messages and i18n config
 public/                  # Static assets (favicons, OG thumbnail, …)
