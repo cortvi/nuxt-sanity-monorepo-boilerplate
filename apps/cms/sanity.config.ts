@@ -3,6 +3,7 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
 import { internationalizedArray } from 'sanity-plugin-internationalized-array';
+import { media } from 'sanity-plugin-media';
 import { locales, siteName } from '@repo/sanity';
 import { dataset, projectId } from './studio/env';
 import { structure } from './studio/structure';
@@ -28,6 +29,7 @@ export default defineConfig({
           .map(({ name }) => name),
       },
     }),
+    media(),
     visionTool(),
   ],
   form: {
