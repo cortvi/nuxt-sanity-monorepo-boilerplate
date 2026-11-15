@@ -4,7 +4,7 @@
   overflow: hidden;
   &.fixed-dimensions
   {
-    >* { @include fx.cover-parent; }
+    >*, img, video { @include fx.cover-parent; }
     img, video { object-fit: cover; }
   }
   &.is-auto-width
