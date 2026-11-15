@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "stylelint.vscode-stylelint",
+    "vue.volar",
+    "sanity-io.vscode-sanity",
+    "nuxtr.nuxtr-vscode"
+  ]
+}

@@ -16,7 +16,7 @@ Run with `pnpm --filter web <script>`, or from this folder with `pnpm <script>`.
 - `build`: production build
 - `preview`: preview the production build locally
 - `generate`: static site generation
-- `lint` / `lint:fix`: run ESLint
+- `lint` / `lint:fix`: run ESLint, then Stylelint on `.scss` and `.vue` files (its `stylelint.config.mjs` re-exports the shared config in `packages/linting-config/stylelint.mjs`: SCSS property order, double quotes, 95-character lines and more)
 - `typecheck`: run Nuxt type checking
 
 ## What's included

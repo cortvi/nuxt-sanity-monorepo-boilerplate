@@ -23,7 +23,7 @@ apps/
     │   └── structure.ts # Studio sidebar (singletons)
     └── schema.json      # Extracted schema (generated, committed)
 packages/
-├── eslint-config/       # Shared stylistic rules used by both apps
+├── linting-config/      # Shared ESLint and Stylelint rules used by both apps
 └── sanity/              # Shared Sanity config (@repo/sanity), see below
 ```
 
@@ -68,7 +68,7 @@ Run from the root; Turborepo runs the task in every app that defines it.
 - `pnpm dev:web` / `pnpm dev:cms`: start a single app
 - `pnpm build`: production build of both apps
 - `pnpm generate`: static site generation (web)
-- `pnpm lint` / `pnpm lint:fix`: run ESLint
+- `pnpm lint` / `pnpm lint:fix`: run ESLint, then Stylelint on the SCSS and Vue styles of both apps (Stylelint enforces the SCSS property order, double quotes, a 95-character line limit and a few more rules, see `packages/linting-config/stylelint.mjs`)
 - `pnpm typecheck`: type-check both apps
 - `pnpm typegen`: extract the Studio schema and regenerate GROQ types
 
@@ -162,7 +162,8 @@ To start a Nuxt-only project, remove the Studio and the Sanity wiring, then flat
 ### 2. Flatten to a single repo
 
 - Move everything inside `apps/web/` (including `.env` and `.env.example`) to the root, replacing the root `package.json` and `README.md`
-- In `eslint.config.mjs`, replace `...baseConfig` with the contents of `packages/eslint-config/index.mjs`, then run `pnpm add -D @stylistic/eslint-plugin` and remove `@repo/eslint-config` from `package.json`
+- In `eslint.config.mjs`, replace `...baseConfig` with the contents of `packages/linting-config/eslint.mjs`, then run `pnpm add -D @stylistic/eslint-plugin`
+- In `stylelint.config.mjs`, replace the re-export with the contents of `packages/linting-config/stylelint.mjs`, then run `pnpm add -D stylelint stylelint-order stylelint-scss @stylistic/stylelint-plugin postcss-scss postcss-html` and remove `@repo/linting-config` from `package.json`
 - Delete `apps/`, `packages/` and `turbo.json`
 - Remove the `packages` list from `pnpm-workspace.yaml`, and the Sanity/Turborepo entries from `.gitignore`
 - Delete `node_modules` and run `pnpm install`

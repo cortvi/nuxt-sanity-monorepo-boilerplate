@@ -1,6 +1,6 @@
 // @ts-check
 import withNuxt from './.nuxt/eslint.config.mjs';
-import baseConfig from '@repo/eslint-config';
+import baseConfig from '@repo/linting-config/eslint';
 
 
 export default withNuxt(

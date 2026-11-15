@@ -1,22 +1,27 @@
 [data-testid="new-document-button"] {
+  // stylelint-disable-next-line declaration-no-important --
+  // @sanity/ui sets the button's display with a utility class of
+  // equal specificity that loads after this file, so only !important wins
   display: none !important;
 }
 
 [data-testid="field-groups"] {
+  background-color: var(--card-bg-color);
   position: sticky;
   top: 0;
   z-index: 101;
-  background-color: var(--card-bg-color);
 }
 
 [data-ui="Flex"]:has(
   > [data-ui="Box"] > [data-ui="VStack"] > [data-ui="VStack"] > [data-testid$='"].value'],
-  > [data-ui="Box"] > [data-ui="VStack"] > [data-ui="VStack"] > [data-ui="FormRow"] > div > [data-testid$='"].value']
+  > [data-ui="Box"] > [data-ui="VStack"] > [data-ui="VStack"] > [data-ui="FormRow"] > div
+    > [data-testid$='"].value']
 ) > span {
   display: none;
 }
 
-[data-testid*='[_key=="'][data-testid$='"].value'] > [data-ui="FormRow"] > div > [data-ui="VStack"][data-level],
+[data-testid*='[_key=="'][data-testid$='"].value'] > [data-ui="FormRow"] > div
+  > [data-ui="VStack"][data-level],
 fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] {
   position: relative;
 
@@ -26,17 +31,17 @@ fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] {
     > [data-ui="Card"] {
       position: absolute;
       top: 0;
-      bottom: auto;
       left: calc(100% + 8px);
+      bottom: auto;
     }
 
     > [data-ui="fieldHeaderContentBox"] {
+      width: max-content;
+      max-width: none;
+      min-width: 0;
       position: absolute;
       top: 2px;
       right: calc(100% + 10px);
-      width: max-content;
-      min-width: 0;
-      max-width: none;
     }
 
     [data-ui="fieldHeaderContentBox"], [data-ui="Flex"], [data-ui="Text"] {
@@ -57,19 +62,20 @@ fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] {
     }
 
     [data-ui="Label"] {
-      padding: 3px 4px;
-      border-radius: 9999px;
-      background-color: var(--card-badge-default-bg-color);
       color: var(--card-badge-default-fg-color);
       font-size: 10px;
-      font-weight: 400;
       line-height: 9px;
       letter-spacing: normal;
+      font-weight: 400;
+      border-radius: 9999px;
+      background-color: var(--card-badge-default-bg-color);
+      padding: 3px 4px;
     }
   }
 }
 
-fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] > [data-ui="Flex"]:first-child [data-ui="VStack"] > [data-ui="Flex"] > [data-ui="Box"] {
+fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value']
+  > [data-ui="Flex"]:first-child [data-ui="VStack"] > [data-ui="Flex"] > [data-ui="Box"] {
   &:empty {
     display: none;
   }
@@ -80,7 +86,9 @@ fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] > [
 }
 
 [data-testid="nested-object-dialog"] [data-ui="DialogContent"] > [data-ui="Box"],
-[data-testid="popover-edit-dialog"] > [data-ui="Popover__wrapper"] > [data-ui="Flex"] > div > [data-ui="Flex"] > [data-ui="Box"] > div > div > [data-ui="Box"]:has([data-testid$='"].value']) {
+[data-testid="popover-edit-dialog"] > [data-ui="Popover__wrapper"] > [data-ui="Flex"]
+  > div > [data-ui="Flex"] > [data-ui="Box"] > div > div
+  > [data-ui="Box"]:has([data-testid$='"].value']) {
   padding-inline: 68px 60px;
 }
 

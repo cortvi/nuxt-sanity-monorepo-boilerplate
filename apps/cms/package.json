@@ -6,8 +6,8 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "eslint . && stylelint \"**/*.scss\"",
+    "lint:fix": "eslint . --fix && stylelint \"**/*.scss\" --fix",
     "typecheck": "tsc --noEmit",
     "typegen": "sanity schema extract --force && sanity typegen generate"
   },
@@ -25,11 +25,12 @@
     "styled-components": "^6.6.0"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
+    "@repo/linting-config": "workspace:*",
     "@sanity/eslint-config-studio": "^7.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "eslint": "^10.14.0",
+    "stylelint": "^18.0.0",
     "typescript": "^6.0.3"
   }
 }

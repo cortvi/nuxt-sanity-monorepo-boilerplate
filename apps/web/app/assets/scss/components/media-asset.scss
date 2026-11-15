@@ -10,15 +10,15 @@
   &.is-auto-width
   {
     &, picture, img:not(.thumbnail), video, mux-player {
-      width: auto;
       height: 100%;
+      width: auto;
     }
   }
   &.is-auto-height
   {
     &, picture, img:not(.thumbnail), video, mux-player {
-      width: 100%;
       height: auto;
+      width: 100%;
     }
   }
   &:has(img[src=""])

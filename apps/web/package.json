@@ -8,8 +8,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "eslint . && stylelint \"**/*.{scss,vue}\"",
+    "lint:fix": "eslint . --fix && stylelint \"**/*.{scss,vue}\" --fix",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
@@ -30,10 +30,11 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "1.16.0",
-    "@repo/eslint-config": "workspace:*",
+    "@repo/linting-config": "workspace:*",
     "@sanity/browserslist-config": "^1.0.5",
     "eslint": "^10.14.0",
     "sass-embedded": "^1.100.0",
+    "stylelint": "^18.0.0",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.13"
   }

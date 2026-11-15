@@ -1,7 +1,7 @@
-@use 'sass:meta';
-@use '~/assets/scss/app/vars';
-@use '~/assets/scss/app/reset';
-@use '~/assets/scss/app/scrollbars';
+@use "sass:meta";
+@use "~/assets/scss/app/vars";
+@use "~/assets/scss/app/reset";
+@use "~/assets/scss/app/scrollbars";
 
 
 html
@@ -19,6 +19,8 @@ html
     background-color: var(--html-bg);
     overscroll-behavior-y: none;
   }
+  // stylelint-disable-next-line declaration-no-important --
+  // Used only when we want to hide the window scrollbar
   &.no-scrollbar { overflow: hidden !important; }
 }
 
@@ -30,7 +32,7 @@ html
 ) {
   .text-#{$style}
   {
-    $mixin: meta.get-mixin($style, 'typo');
+    $mixin: meta.get-mixin($style, "typo");
     @include meta.apply($mixin);
   }
 }
@@ -40,8 +42,8 @@ html
 ) {
   .text-#{$style}
   {
-    $mixin: meta.get-mixin($style, 'typo');
-    @include meta.apply($mixin, 'px');
+    $mixin: meta.get-mixin($style, "typo");
+    @include meta.apply($mixin, "px");
   }
 }
 

@@ -52,16 +52,16 @@ watch([() => isControlled.value, () => props.state?.value], () =>
   display: inline-block;
   >.line
   {
-    width: 100%;
     height: 2px;
+    width: 100%;
     background-color: currentColor;
     position: absolute;
     left: 0;
     bottom: -0.1em;
     display: block;
     transform: scale(0, 0.5);
-    transition: transform 0.5s;
     transform-origin: right center;
+    transition: transform 0.5s;
   }
   &:hover>.line, >.line.is-on
   {

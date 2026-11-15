@@ -1,6 +1,6 @@
 // @ts-check
 import studio from '@sanity/eslint-config-studio';
-import baseConfig from '@repo/eslint-config';
+import baseConfig from '@repo/linting-config/eslint';
 
 
 export default [

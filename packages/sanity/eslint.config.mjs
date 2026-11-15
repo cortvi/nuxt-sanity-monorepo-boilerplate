@@ -1,6 +1,6 @@
 // @ts-check
 import tseslint from 'typescript-eslint';
-import baseConfig from '@repo/eslint-config';
+import baseConfig from '@repo/linting-config/eslint';
 
 
 export default [

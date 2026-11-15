@@ -31,22 +31,22 @@ input, ins, keygen, kbd, label, legend, li, map, mark, menu, meter, nav,
 noscript, object, ol, optgroup, option, output, p, param, pre, progress,
 q, rp, rt, ruby, samp, section, select, small, strong, sub, sup, 
 table, tbody, td, textarea, tfoot, th, thead, time, tr, ul, var, video,
-span:not(.nuxt-icon, [class^='pac-'])
+span:not(.nuxt-icon, [class^="pac-"])
 {
   height: auto;
   max-width: 100%;
   color: currentColor;
-	font-size: 100%;
 	font: inherit;
+	font-size: 100%;
 	text-align: inherit;
 	text-decoration: none;
 	border: 0;
 	background: transparent;
-  appearance: none;
 	padding: 0;
 	margin: 0;
-	vertical-align: baseline;
 	z-index: 1;
+  appearance: none;
+	vertical-align: baseline;
 }
 
 /* Miscellaneous resets */
@@ -55,14 +55,14 @@ span:not(.nuxt-icon, [class^='pac-'])
 }
 
 html {
+  box-sizing: border-box;
   height: 100%;
+  position: relative;
   display: flex;
   // font-size: 6.25%;
-  text-size-adjust: none;
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
-  position: relative;
-  box-sizing: border-box;
+  text-size-adjust: none;
 }
 
 body {
@@ -82,7 +82,7 @@ blockquote, q {
 }
 
 blockquote:before, blockquote:after, q:before, q:after {
-	content: '';
+	content: "";
 	content: none;
 }
 
@@ -107,10 +107,10 @@ button {
 
 
 .nuxt-icon {
-  width: 1em;
   height: 1em;
-  vertical-align: top;
+  width: 1em;
   display: inline-block;
+  vertical-align: top;
 }
 
 #vue-inspector-container,

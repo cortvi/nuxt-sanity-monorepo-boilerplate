@@ -9,32 +9,32 @@
 }
 @mixin cover-parent($position: absolute)
 {
-  width: 100%;
   height: 100%;
+  width: 100%;
   position: $position;
   top: 0;
   left: 0;
 }
-@mixin clip-path($type: 'on')
+@mixin clip-path($type: "on")
 {
-  @if ($type == 'on') {
+  @if ($type == "on") {
     clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0 100%);
   }
-  @else if ($type == 'off-top') {
+  @else if ($type == "off-top") {
     clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0 0%);
   }
-  @else if ($type == 'off-right') {
+  @else if ($type == "off-right") {
     clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
   }
-  @else if ($type == 'off-left') {
+  @else if ($type == "off-left") {
     clip-path: polygon(0% 0%, 0% 0%, 0 100%, 0 100%);
   }
-  @else if ($type == 'off-bottom') {
+  @else if ($type == "off-bottom") {
     clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0 100%);
   }
 }
 
-@mixin font($size, $line-height: false, $spacing: false, $units: 'rem')
+@mixin font($size, $line-height: false, $spacing: false, $units: "rem")
 {
   font-size: #{$size}#{$units};
   // Unitless multiplier, passed as-is
@@ -42,35 +42,35 @@
   @if $spacing { letter-spacing: #{calc($spacing / 100)}em; }
 }
 
-@mixin breakpoint($size: 900, $type: 'max')
+@mixin breakpoint($size: 900, $type: "max")
 {
-  @if $type == 'min'
+  @if $type == "min"
   {
     @media (min-width: #{$size}px) {
       @content;
     }
   }
-  @else if $type == 'max'
+  @else if $type == "max"
   {
     @media (max-width: #{$size}px) {
       @content;
     }
   }
 }
-@mixin screen-md { @include breakpoint(901, 'min') { @content; } }
-@mixin screen-lg { @include breakpoint(1441, 'min') { @content; } }
+@mixin screen-md { @include breakpoint(901, "min") { @content; } }
+@mixin screen-lg { @include breakpoint(1441, "min") { @content; } }
 
 @mixin visually-hidden
 {
-  width: 1px;
   height: 1px;
+  width: 1px;
   white-space: nowrap;
+  border: 0;
   clip: rect(0, 0, 0, 0);
   clip-path: inset(50%);
-  position: absolute;
-  margin: -1px;
   padding: 0;
-  border: 0;
+  margin: -1px;
+  position: absolute;
   overflow: hidden;
 }
 
