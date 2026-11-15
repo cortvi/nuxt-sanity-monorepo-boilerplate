@@ -47,9 +47,6 @@ export default defineNuxtRouteMiddleware(async (to, from) =>
        * Otherwise the first call to `useLoadingIndicator` happens inside
        * the page transition middleware, which runs *after*
        * `page:loading:start` has already been emitted for that navigation.
-       * That makes `progress` stay at 0 throughout the first navigation,
-       * the middleware's `while (progress > 0)` loop exits immediately and
-       * the loader barely has time to fade in before being hidden again.
        */
     useLoadingIndicator({
       throttle: 0,

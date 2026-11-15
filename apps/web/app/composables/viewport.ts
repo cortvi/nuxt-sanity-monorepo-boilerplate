@@ -41,6 +41,7 @@ export const useViewport = () =>
     {
       if (!_headerHeight.value)
       {
+        // TODO: match the project's header (selector and default height):
         _headerHeight.value = 92;
         if (import.meta.client) nextTick(() =>
         {

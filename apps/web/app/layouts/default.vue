@@ -7,6 +7,7 @@ const scrollSmoother = useScrollSmoother();
 const classHtml = computed(() => ({
   'is-loading': siteState.isLoading.value,
   'is-navigating': siteState.isNavigating.value,
+  'is-menu-open': siteState.isMenuOpen.value,
   'is-modal-open': siteState.isModalOpen.value,
   'no-scrollbar': siteState.isLoading.value,
   'is-touch': vp.isTouch.value,
