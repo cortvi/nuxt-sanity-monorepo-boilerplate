@@ -42,6 +42,17 @@ export default {
     // Banned constructs:
     'at-rule-disallowed-list': [['media', 'import'], { message: atRuleMessage }],
     'declaration-no-important': true,
+    // `overflow-x` and `overflow-y` set one axis, and the other one then computes to `auto`
+    // when it is `visible`, so an element scrolls where nobody asked. `overflow` takes one
+    // value, so both axes are always stated together:
+    'property-disallowed-list': [
+      ['overflow-x', 'overflow-y'],
+      { message: 'Unexpected axis overflow: use `overflow` with a single value' },
+    ],
+    'declaration-property-value-disallowed-list': [
+      { overflow: ['/\\s/'] },
+      { message: 'Unexpected two-value overflow: use `overflow` with a single value' },
+    ],
 
     // Names are kebab-case:
     'selector-class-pattern': kebabCase,
@@ -80,14 +91,20 @@ export default {
       { ignore: ['consecutive-duplicates-with-different-values'] },
     ],
 
-    // Property order. Nested rules and block at-rules (`@include fx.breakpoint { ... }`,
-    // `@media`) go after the declarations. Blockless at-rules (`@include fx.cover-parent;`)
-    // are not listed, so they are free. `disableFix`: the fixer would move them below the
-    // nested rules, past the breakpoint blocks that override them, so this order is
-    // reported and fixed by hand:
+    // Property order. Blockless `@include`s (`@include fx.cover-parent;`) go first, so the
+    // declarations after them override what they set, and the property sorter never moves
+    // a declaration across one. Then the declarations, the block at-rules
+    // (`@include fx.breakpoint { ... }`, `@media`) and the nested rules. `disableFix`: the
+    // fixer would move an include below the nested rules, past the breakpoint blocks that
+    // override it, so this order is reported and fixed by hand:
     'order/order': [
       [
         'custom-properties',
+        {
+          type: 'at-rule',
+          name: 'include',
+          hasBlock: false,
+        },
         'declarations',
         {
           type: 'at-rule',

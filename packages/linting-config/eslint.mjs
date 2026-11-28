@@ -52,6 +52,9 @@ export default [
         tuples: 'always-multiline',
       }],
       '@stylistic/brace-style': ['off'],
+      // New in v6's preset: forces one item per line and a closing bracket glued to the last
+      // one. The codebase keeps `)` on its own line and short lists on one line:
+      '@stylistic/list-style': ['off'],
       '@stylistic/max-statements-per-line': ['off'],
       '@stylistic/operator-linebreak': ['error', 'after'],
       '@stylistic/arrow-parens': ['error', 'as-needed'],
