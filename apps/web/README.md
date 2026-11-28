@@ -18,6 +18,10 @@ Run with `pnpm --filter web <script>`, or from this folder with `pnpm <script>`.
 - `generate`: static site generation
 - `lint` / `lint:fix`: run ESLint, then Stylelint on `.scss` and `.vue` files (its `stylelint.config.mjs` re-exports the shared config in `packages/linting-config/stylelint.mjs`: SCSS property order, double quotes, 95-character lines and more)
 - `typecheck`: run Nuxt type checking
+- `test`: run the unit tests (`vitest run --project unit`)
+- `test:e2e`: run the e2e tests (`vitest run --project e2e`); they build the app and need network access
+
+How the tests are organized and what each project needs: [tests/README.md](tests/README.md).
 
 ## What's included
 
@@ -27,8 +31,9 @@ Run with `pnpm --filter web <script>`, or from this folder with `pnpm <script>`.
 - **Page transitions**: global middleware with loader and site state; after each client-side navigation the layout moves focus to `<main>` and `<NuxtRouteAnnouncer>` announces the title
 - **SCSS**: variables, typography mixins, breakpoints, and component styles with auto-imported partials
 - **Icons**: local custom collection under `app/assets/icon` (prefix `i`; add SVGs to the folder)
-- **Reveal components**: text/chars/lines/underline animation helpers
-- **Composables**: viewport, scroll smoother, site state, GSAP helpers, reduced motion (`useReducedMotion`), modal lifecycle, inert page and focus handling (`useModal`), closing a popover or menu on Escape and outside presses (`useDismissable`), page meta, and utilities
+- **Reveal components**: text/chars/lines/text mask/underline animation helpers
+- **Composables**: viewport, scroll smoother, site state, GSAP helpers, reduced motion (`useReducedMotion`), modal lifecycle, inert page and focus handling (`useModal`), closing a popover or menu on Escape and outside presses (`useDismissable`), keeping the links of animated split text clickable and showing keyboard focus on the visible copy while screen readers and the keyboard use the hidden one (`useSplitCopy`, `composables/split-copy.ts`), page meta, and utilities
+- **Tests**: Vitest with a `unit` and an `e2e` project (see [tests/README.md](tests/README.md))
 
 ## Project structure
 

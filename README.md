@@ -1,6 +1,6 @@
 # Nuxt + Sanity boilerplate
 
-Turborepo monorepo for North projects that use [Nuxt 4](https://nuxt.com) and [Sanity](https://www.sanity.io). The Nuxt app is opinionated and wired to a standalone Sanity Studio with TypeGen.
+Turborepo monorepo for projects that use [Nuxt 4](https://nuxt.com) and [Sanity](https://www.sanity.io). The Nuxt app is opinionated and wired to a standalone Sanity Studio with TypeGen.
 
 The Sanity side is optional: if a project only needs the Nuxt template, follow [Using without Sanity](#using-without-sanity) to turn this back into a single-app repo.
 
@@ -70,10 +70,13 @@ Run from the root; Turborepo runs the task in every app that defines it.
 - `pnpm generate`: static site generation (web)
 - `pnpm lint` / `pnpm lint:fix`: run ESLint, then Stylelint on the SCSS and Vue styles of both apps (Stylelint enforces the SCSS property order, double quotes, a 95-character line limit and a few more rules, see `packages/linting-config/stylelint.mjs`)
 - `pnpm typecheck`: type-check both apps
+- `pnpm test`: run the web unit tests (Vitest). The e2e tests build the app and need network access, so they run on their own: `pnpm --filter web test:e2e`. See [`apps/web/tests/README.md`](apps/web/tests/README.md)
 - `pnpm typegen`: extract the Studio schema and regenerate GROQ types
-- `pnpm clean`: delete everything gitignored and generated (`node_modules`, build output, caches, logs) to get back to a fresh clone, then run `pnpm install`; `.env` files are kept. Add `--lockfile` (`pnpm clean --lockfile`) to delete `pnpm-lock.yaml` too
+- `pnpm clean`: delete the generated folders and files (`node_modules`, build output, caches, logs and `*.tsbuildinfo`, listed in `scripts/clean.mjs`) in the root and in every app and package, to get back to a fresh clone, then run `pnpm install`. `.env` files are kept, and so is any target that holds a file tracked by git. Add `--lockfile` (`pnpm clean --lockfile`) to delete `pnpm-lock.yaml` too
 
 Use `pnpm --filter <web|cms> <script>` to run anything else in one app (e.g. `pnpm --filter cms run deploy`; `run` is required because `deploy` is also a built-in pnpm command).
+
+CI (`.github/workflows/ci.yml`) runs `pnpm lint`, `pnpm typecheck` and `pnpm test` on every push and pull request.
 
 ## Content model
 
@@ -130,7 +133,7 @@ Titles go through `formatTitle` (`packages/sanity/seo.ts`), so the site and the 
 - `NUXT_SITE_URL` (required): public site URL, used for the default OG image, i18n SEO links (`baseUrl`) and the sitemap
 - `NUXT_SANITY_PROJECT_ID` (required): Sanity project ID
 - `NUXT_SANITY_DATASET`: Sanity dataset (`development` in the example)
-- `REPLAY_ANIMATIONS`: set to `true` to make scroll reveals replay (reset and play again when scrolled back) in production builds, as they already do in dev. Empty or any other value keeps them playing once. See `ONCE_UNLESS_DEV` in `apps/web/app/utils/gsap.ts`
+- `REPLAY_ANIMATIONS`: set to `true` to make scroll reveals replay (reset and play again when scrolled back) in production builds, as they already do in dev. Empty or any other value keeps them playing once. See `ONCE_UNLESS_REPLAYING` in `apps/web/app/utils/gsap.ts`
 
 These are read in `nuxt.config.ts` when the app builds (or the dev server starts), so set them before building and rebuild after changing them; they are not runtime-config overrides.
 

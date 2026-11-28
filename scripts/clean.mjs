@@ -1,6 +1,6 @@
 /**
- * Brings the repo back to a freshly cloned state by deleting everything that is
- * gitignored and generated: dependencies, build output, caches and logs.
+ * Brings the repo back to a freshly cloned state by deleting the generated folders
+ * and files listed below: dependencies, build output, caches and logs.
  * Zero dependencies, so it also works with no `node_modules` installed.
  *
  * Usage: `pnpm clean [--lockfile]`
@@ -137,8 +137,9 @@ for (const target of targets.filter(target => !isScriptPath(target)))
 
   try
   {
-    // `force` ignores a path that vanished since the scan:
-    await rm(target, { recursive: true, force: true });
+    // `force` ignores a path that vanished since the scan; on Windows, antivirus, the search
+    // indexer or a running dev server often fail a delete with EBUSY or EPERM for a moment:
+    await rm(target, { recursive: true, force: true, maxRetries: 3 });
     console.log(`removed ${path}`);
     removed++;
   }
