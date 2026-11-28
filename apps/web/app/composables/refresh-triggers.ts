@@ -23,9 +23,14 @@ export const useRefreshTriggers = (delay?: number, callback?: () => void) =>
 
 /**
  * Refreshes ScrollTrigger (see `useRefreshTriggers`) once the images inside an element
- * have loaded or failed, since they change the layout. Lazy images the browser hasn't
- * requested yet are not waited for: they would hold the refresh back forever if never
- * scrolled to, so each one refreshes once when (and if) it loads later.
+ * have loaded or failed, since they change the layout. Call it only from the component
+ * that owns the images and only when they take space in the layout: images never
+ * refresh on their own, because every refresh pauses scrolling for its delay and lazy
+ * images load while the user scrolls.
+ * Lazy images the browser hasn't requested yet are not waited for, as they would hold
+ * the refresh back forever if never scrolled to, and they don't refresh when they load
+ * later: a component whose lazy images take space on load calls `useRefreshTriggers`
+ * itself, or reserves their size.
  * Its listeners are removed on unmount; outside a component setup they are not.
  * @param root - The element whose images are watched.
  */
@@ -34,17 +39,9 @@ export const useRefreshTriggersOnImageLoad = (root: HTMLElement) =>
   const controller = new AbortController();
   const { signal } = controller;
 
-  const images = [...root.querySelectorAll<HTMLImageElement>('img')]
-    .filter(img => !img.complete);
   // `currentSrc` is empty until the browser requests a lazy image:
-  const isUnrequested = (img: HTMLImageElement) =>
-    img.loading === 'lazy' && !img.currentSrc;
-  const pending = images.filter(img => !isUnrequested(img));
-
-  // Not waited for: it may never load, but it changes the layout if it does:
-  images.filter(isUnrequested).forEach(img =>
-    img.addEventListener('load', () => useRefreshTriggers(), { once: true, signal })
-  );
+  const pending = [...root.querySelectorAll<HTMLImageElement>('img')]
+    .filter(img => !img.complete && !(img.loading === 'lazy' && !img.currentSrc));
 
   let remaining = pending.length;
   if (!remaining) useRefreshTriggers();
