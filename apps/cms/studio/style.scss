@@ -1,3 +1,7 @@
+// The selectors below hook Sanity's own DOM (`data-ui` and `data-testid` attributes),
+// which is not a public API: recheck them after upgrading `sanity` or `@sanity/ui`.
+
+// Hooks `data-testid`:
 [data-testid="new-document-button"] {
   // stylelint-disable-next-line declaration-no-important --
   // @sanity/ui sets the button's display with a utility class of
@@ -5,6 +9,7 @@
   display: none !important;
 }
 
+// Hooks `data-testid`:
 [data-testid="field-groups"] {
   background-color: var(--card-bg-color);
   position: sticky;
@@ -12,17 +17,36 @@
   z-index: 101;
 }
 
+// Hooks `data-ui` and `data-testid`:
 [data-ui="Flex"]:has(
   > [data-ui="Box"] > [data-ui="VStack"] > [data-ui="VStack"] > [data-testid$='"].value'],
-  > [data-ui="Box"] > [data-ui="VStack"] > [data-ui="VStack"] > [data-ui="FormRow"] > div
-    > [data-testid$='"].value']
+  > [data-ui="Box"] > [data-ui="VStack"] > [data-ui="VStack"]
+    > [data-ui="FormRow"] > div > [data-testid$='"].value']
 ) > span {
   display: none;
 }
 
+// Hooks `data-ui`: @sanity/ui adds the grid-template-columns class to every Grid, so grids
+// without columns inherit them from their parent:
+[data-ui="Grid"] {
+  --grid-template-columns: initial;
+}
+
+// Hooks `data-ui`: checkbox lists with `layout: 'grid'` are always 3 columns (Sanity picks up
+// to 4 depending on the number of options):
+[data-ui="Grid"]:has(> label[data-ui="Flex"] > [data-ui="Checkbox"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+// Hooks `data-ui` and `data-testid`: the field labels inside an array row are compact
+// pills beside their input:
 [data-testid*='[_key=="'][data-testid$='"].value'] > [data-ui="FormRow"] > div
-  > [data-ui="VStack"][data-level],
-fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] {
+  > [data-ui="VStack"][data-level]:not(:has(
+    > * > [data-ui="fieldHeaderContentBox"] [data-ui="Label"]
+  )),
+fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value']:not(:has(
+  > * > [data-ui="fieldHeaderContentBox"] [data-ui="Label"]
+)) {
   position: relative;
 
   > [data-ui="Flex"]:first-child {
@@ -74,6 +98,7 @@ fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value'] {
   }
 }
 
+// Hooks `data-ui` and `data-testid`:
 fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value']
   > [data-ui="Flex"]:first-child [data-ui="VStack"] > [data-ui="Flex"] > [data-ui="Box"] {
   &:empty {
@@ -85,13 +110,57 @@ fieldset[data-ui="VStack"][data-testid*='[_key=="'][data-testid$='"].value']
   }
 }
 
+// Hooks `data-ui` and `data-testid`: side room for those pills in the editing dialogs:
 [data-testid="nested-object-dialog"] [data-ui="DialogContent"] > [data-ui="Box"],
-[data-testid="popover-edit-dialog"] > [data-ui="Popover__wrapper"] > [data-ui="Flex"]
-  > div > [data-ui="Flex"] > [data-ui="Box"] > div > div
+[data-testid="popover-edit-dialog"] > [data-ui="Popover__wrapper"] > [data-ui="Flex"] > div
+  > [data-ui="Flex"] > [data-ui="Box"] > div > div
   > [data-ui="Box"]:has([data-testid$='"].value']) {
   padding-inline: 68px 60px;
 }
 
+// Hooks `data-testid`: hides the header of the SEO title's `text` field:
 [data-testid="field-seo.title.text"] > [data-ui="Flex"]:first-child {
   display: none;
+}
+
+// Hooks `data-ui` and `data-sanity-icon`: hides the remove button of
+// sanity-plugin-internationalized-array's rows:
+[data-ui="Flex"] > span:has(> [data-ui="Button"] [data-sanity-icon="remove-circle"]) {
+  display: none;
+}
+
+// Hooks `data-ui` and `data-actions-visible`: sanity-plugin-internationalized-array's rows
+// show the language as a compact pill beside the input:
+[data-ui="VStack"]:has(> * > [data-ui="fieldHeaderContentBox"] [data-ui="Label"]) {
+  flex-direction: row-reverse;
+  align-items: flex-start;
+
+  > :first-child {
+    flex: none;
+    width: auto;
+  }
+
+  > :first-child > [data-ui="fieldHeaderContentBox"] [data-ui="Label"] {
+    color: var(--card-badge-default-fg-color);
+    font-size: 12px;
+    text-transform: lowercase;
+    font-weight: 400;
+    border-radius: 9999px;
+    background-color: var(--card-badge-default-bg-color);
+    padding: 6px 4px 4px;
+  }
+
+  > :first-child > [data-actions-visible] {
+    display: none;
+  }
+
+  > :first-child > [data-ui="fieldHeaderContentBox"] {
+    max-width: none;
+    min-width: 0;
+  }
+
+  > :last-child {
+    flex: 1;
+    min-width: 0;
+  }
 }

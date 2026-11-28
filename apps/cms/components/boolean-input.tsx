@@ -1,4 +1,4 @@
-import { Box, Card, Checkbox, Flex, Switch, Text } from '@sanity/ui';
+import { Box, Card, Checkbox, Flex, Switch, Text, type CardTone } from '@sanity/ui';
 import { Tooltip } from '@sanity/ui/tooltip';
 import { InfoOutlineIcon } from '@sanity/icons/InfoOutline';
 import type { BooleanInputProps } from 'sanity';
@@ -12,12 +12,16 @@ export const BooleanInput = (props: BooleanInputProps) =>
   const Input = schemaType.options?.layout === 'checkbox' ? Checkbox : Switch;
   const hasError = validation.some(({ level }) => level === 'error');
 
+  let tone: CardTone | undefined;
+  if (readOnly) tone = 'transparent';
+  else if (hasError) tone = 'critical';
+
   return (
     <Card
       border
       radius={2}
       padding={2}
-      tone={readOnly ? 'transparent' : hasError ? 'critical' : undefined}
+      tone={tone}
     >
       <Flex align='center' gap={3}>
         {schemaType.description && (

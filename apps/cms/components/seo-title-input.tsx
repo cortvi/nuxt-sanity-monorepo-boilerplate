@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Badge, Card, Flex, Stack, Text } from '@sanity/ui';
 import { useClient, useFormValue, type ObjectInputProps } from 'sanity';
 import { useLanguageFilterStudioContext } from '@sanity/language-filter';
-import type { InternationalizedArrayItem } from 'sanity-plugin-internationalized-array';
 import { apiVersion, formatTitle, locales, siteName, type LocaleCode } from '@repo/sanity';
+import { isLocaleItem, type LocaleItem } from '../utils/validation';
 
 
-type LocalizedString = InternationalizedArrayItem<string>[];
+type LocalizedString = LocaleItem<string>[];
 
 type SeoTitle = {
   text?: LocalizedString
@@ -14,8 +14,13 @@ type SeoTitle = {
   format?: LocalizedString
 };
 
-const pickLocale = (items: LocalizedString | null | undefined, locale: LocaleCode) =>
-  items?.find(({ language }) => language === locale)?.value;
+const pickLocale = (items: unknown, locale: LocaleCode) =>
+{
+  if (!Array.isArray(items)) return;
+
+  const item: unknown = items.find(row => isLocaleItem(row) && row.language === locale);
+  if (isLocaleItem(item) && typeof item.value === 'string') return item.value;
+};
 
 /** Settings' SEO title, kept in sync with its draft */
 const useDefaultSeoTitle = (enabled: boolean) =>
@@ -47,7 +52,7 @@ export const SeoTitleInput = (props: ObjectInputProps<SeoTitle>) =>
   const isDefault = props.schemaType.fields.some(({ name }) => name === 'format');
   const defaults = useDefaultSeoTitle(!isDefault);
   // Documents without a `title` field (e.g. Settings) resolve to undefined:
-  const documentTitle = useFormValue(['title']) as LocalizedString | undefined;
+  const documentTitle = useFormValue(['title']);
   const { selectedLanguageIds } = useLanguageFilterStudioContext();
 
   const visibleLocales = selectedLanguageIds.length ?
@@ -64,9 +69,9 @@ export const SeoTitleInput = (props: ObjectInputProps<SeoTitle>) =>
           </Text>
           {visibleLocales.map(({ id }) =>
           {
-            const title = pickLocale(value?.text, id) || (!isDefault && (
-              pickLocale(documentTitle, id) || pickLocale(defaults?.text, id)
-            ));
+            let title = pickLocale(value?.text, id);
+            if (!title && !isDefault)
+              title = pickLocale(documentTitle, id) || pickLocale(defaults?.text, id);
             return (
               <Flex key={id} align='center' gap={2}>
                 <Badge fontSize={0}>

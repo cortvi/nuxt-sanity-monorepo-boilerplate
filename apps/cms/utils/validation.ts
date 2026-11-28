@@ -1,7 +1,15 @@
 import type { RuleDef } from 'sanity';
-import type { InternationalizedArrayItem } from 'sanity-plugin-internationalized-array';
 import { locales } from '@repo/sanity';
 
+
+export type LocaleItem<T> = { _key: string, language?: string, value?: T };
+
+/** Whether `value` is a row of an internationalized array */
+export const isLocaleItem = (value: unknown): value is LocaleItem<unknown> =>
+  typeof value === 'object' &&
+  value !== null &&
+  '_key' in value &&
+  typeof value._key === 'string';
 
 /** Validates each locale of a localized field, flagging the input of every failing locale */
 export const localeValidation = <R extends RuleDef<R>, T>(
@@ -11,7 +19,7 @@ export const localeValidation = <R extends RuleDef<R>, T>(
   level: 'error' | 'warning' | 'info' = 'error'
 ) =>
 {
-  return rule.custom((value?: InternationalizedArrayItem<T>[]) =>
+  return rule.custom((value?: LocaleItem<T>[]) =>
   {
     const errors = locales.flatMap(({ id }) =>
     {
