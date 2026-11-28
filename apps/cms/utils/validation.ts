@@ -2,7 +2,7 @@ import type { RuleDef } from 'sanity';
 import { locales } from '@repo/sanity';
 
 
-export type LocaleItem<T> = { _key: string, language?: string, value?: T };
+export type LocaleItem<T> = { _key: string, language?: string | null, value?: T | null };
 
 /** Whether `value` is a row of an internationalized array */
 export const isLocaleItem = (value: unknown): value is LocaleItem<unknown> =>
@@ -24,7 +24,7 @@ export const localeValidation = <R extends RuleDef<R>, T>(
     const errors = locales.flatMap(({ id }) =>
     {
       const item = value?.find(({ language }) => language === id);
-      if (predicate(item?.value)) return [];
+      if (predicate(item?.value ?? undefined)) return [];
       return [{
         message: `[${id.toUpperCase()}] ${message}`,
         ...item && { path: [{ _key: item._key }, 'value'] },
