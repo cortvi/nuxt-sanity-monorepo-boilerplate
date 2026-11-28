@@ -121,7 +121,7 @@ export default defineNuxtConfig({
     {
       const isInline = (id != undefined) && (
         id.includes('hero') ||
-        id.includes('/layout/') ||
+        id.includes('/layouts/') ||
         id.includes('/button/') ||
         id.includes('/reveal/') ||
         id.includes('media-asset')

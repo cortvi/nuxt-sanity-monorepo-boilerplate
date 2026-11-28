@@ -30,7 +30,7 @@ How the tests are organized and what each project needs: [tests/README.md](tests
 - **GSAP**: ScrollTrigger and ScrollSmoother (client plugin and composables; ScrollTo and other addons stubbed for opt-in)
 - **Page transitions**: global middleware with loader and site state; after each client-side navigation the layout moves focus to `<main>` and `<NuxtRouteAnnouncer>` announces the title
 - **SCSS**: variables, typography mixins, breakpoints, and component, page and layout styles in `app/assets/scss/` with auto-imported partials (see [Styles](#styles))
-- **Icons**: local custom collection under `app/assets/icon` (prefix `i`; add SVGs to the folder)
+- **Icons**: local custom collection under `app/assets/icon` (prefix `i`; add SVGs to the folder); use `<AppIcon name="i:<file>">`, not `<Icon>`, because it renders the icon on the client only (server-rendered icons cause hydration mismatches and flashes)
 - **Reveal components**: text/chars/lines/text mask/underline animation helpers
 - **Composables**: viewport, scroll smoother, site state, GSAP helpers, reduced motion (`useReducedMotion`), modal lifecycle, inert page and focus handling (`useModal`), closing a popover or menu on Escape and outside presses (`useDismissable`), keeping the links of animated split text clickable and showing keyboard focus on the visible copy while screen readers and the keyboard use the hidden one (`useSplitCopy`, `composables/split-copy.ts`), page meta, and utilities
 - **Tests**: Vitest with a `unit` and an `e2e` project (see [tests/README.md](tests/README.md))
@@ -96,7 +96,7 @@ Uncomment and configure the `@nuxt/fonts` block: font families, weights, preload
 
 ### 6. Inline styles: `nuxt.config.ts`
 
-Review `features.inlineStyles`: the predicate decides which component styles are inlined for faster first paint. Adjust the path/name checks for your component set.
+Review `features.inlineStyles`: the predicate decides which styles are inlined for faster first paint. It receives the path of the file that imports the stylesheet. Adjust the path/name checks for your component set.
 
 ### 7. GSAP plugins: `app/plugins/gsap.client.ts`
 
