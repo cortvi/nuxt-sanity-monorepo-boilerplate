@@ -12,6 +12,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  * hold plain markup (text, inline elements, links), not stateful components.
  * Known gap: a link's underline breaks into a piece per character, so don't rely on
  * `text-decoration` to mark links here.
+ * Don't put `<TextBreaker>` inside: `text-lines.scss` hides every `.char` as the default
+ * state, TextBreaker's spans included, and nothing reveals them when no split runs
+ * (reduced motion, before the fonts load). In dev it warns when it finds one.
+ * When `text` changes, key the component (`:key`) so it mounts again: it doesn't re-split
+ * by itself.
  */
 
 
@@ -60,6 +65,9 @@ useGsap({
   },
   onMount: self =>
   {
+    if (import.meta.dev && split.value?.querySelector('.c-text-breaker')) console.warn(
+      'RevealTextLines: <TextBreaker> inside it is hidden by the `.char` default state'
+    );
     // Reduced motion shows the end state: the text is left unsplit and visible:
     if (isReduced.value) return;
     // Once the fonts have loaded, which change the line breaks:
@@ -70,7 +78,11 @@ useGsap({
       if (props.text)
       {
         const target = props.isHtml ? split.value.children[0] : split.value;
-        if (!target) return;
+        if (!target)
+        {
+          if (import.meta.dev) console.warn('RevealTextLines: no target to split (`isHtml` without markup)');
+          return;
+        }
         SplitText.create(target, {
           tag: 'span',
           type: 'chars,lines',
@@ -109,6 +121,8 @@ useGsap({
       else
       {
         const paragraphs = split.value.querySelectorAll('p');
+        if (import.meta.dev && !paragraphs.length)
+          console.warn('RevealTextLines: no <p> in the slot, so there is nothing to split');
         paragraphs.forEach(p =>
         {
           SplitText.create(p, {

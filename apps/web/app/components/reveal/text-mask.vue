@@ -12,6 +12,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  * hold plain markup (text, inline elements, links), not stateful components.
  * Known gap: a link's underline breaks with the masks (each word or line is clipped on
  * its own), so don't rely on `text-decoration` to mark links here.
+ * When `text` changes, key the component (`:key`) so it mounts again: it doesn't re-split
+ * by itself.
  */
 
 
@@ -79,7 +81,6 @@ const { removeTabStops } = useSplitCopy({ hidden, split });
 
 useGsap({
   scope: root,
-  sources: () => props.text,
   onReady: () =>
   {
     // Reduced motion shows the end state, so there is nothing to trigger:
@@ -94,7 +95,11 @@ useGsap({
     addAfterFonts(self, () =>
     {
       const target = props.isHtml ? split.value?.children[0] : split.value;
-      if (!target) return;
+      if (!target)
+      {
+        if (import.meta.dev) console.warn('RevealTextMask: no target to split (`isHtml` without markup)');
+        return;
+      }
       SplitText.create(target, {
         tag: 'div',
         type: props.by,

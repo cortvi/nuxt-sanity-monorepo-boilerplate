@@ -36,6 +36,8 @@ useGsap({
   {
     // Reduced motion shows the end state: no default state to animate from:
     if (isReduced.value) return;
+    if (import.meta.dev && !root.value!.querySelector('.char'))
+      console.warn('RevealChars: no `.char` to animate (wrap the text in <TextBreaker>)');
     // Default state:
     gsap.set('.char', { opacity: 0 });
     timeline = gsap.timeline({
