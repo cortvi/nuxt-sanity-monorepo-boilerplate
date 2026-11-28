@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import '~/assets/scss/components/reveal/underline.scss';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 
@@ -50,31 +51,3 @@ watch([() => isControlled.value, () => props.state?.value], () =>
   <span class="line" :class="{ 'is-on': isOn }" />
 </span>
 </template>
-
-
-<style lang="scss">
-.c-reveal-underline
-{
-  position: relative;
-  display: inline-block;
-  >.line
-  {
-    height: 2px;
-    width: 100%;
-    background-color: currentColor;
-    position: absolute;
-    left: 0;
-    bottom: -0.1em;
-    display: block;
-    transform: scale(0, 0.5);
-    transform-origin: right center;
-    transition: transform 0.5s;
-    @include fx.reduced-motion { transition: none; }
-  }
-  &:hover>.line, >.line.is-on
-  {
-    transform: scale(1, 0.5);
-    transform-origin: left center;
-  }
-}
-</style>

@@ -63,4 +63,16 @@ export default [
       'no-async-promise-executor': ['off'],
     },
   },
+  {
+    // Only the web app registers the Vue plugin, so these rules are scoped to `.vue` files.
+    // Styles live in `assets/scss` and a component imports them, so the only style block
+    // allowed is a plain `<style>` that binds CSS variables with `v-bind()`. The two rules
+    // forbid `<style lang="scss">` (any `lang`) and `scoped`/`module`, but nothing can check
+    // that the block holds only `v-bind()` rules, so review that by hand:
+    files: ['**/*.vue'],
+    rules: {
+      'vue/block-lang': ['error', { style: { allowNoLang: true } }],
+      'vue/enforce-style-attribute': ['error', { allow: ['plain'] }],
+    },
+  },
 ];

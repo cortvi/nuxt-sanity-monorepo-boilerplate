@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import '~/assets/scss/components/reveal/text-mask.scss';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -138,30 +139,3 @@ watch([() => isControlled.value, () => props.state?.value], () =>
   </span>
 </span>
 </template>
-
-
-<style lang="scss">
-.c-reveal-text-mask
-{
-  &.is-html, &.is-lines
-  {
-    display: block;
-    >.split { display: block; }
-  }
-  .word-mask,
-  .line-mask
-  {
-    vertical-align: top;
-    padding-bottom: 0.08em;
-  }
-  // Default state, the same as the `set` in `addSplitAnimation`:
-  .word-mask>.word,
-  .line-mask>.line
-  {
-    translate: 0 110%;
-  }
-  // Where the keyboard is, in the hidden copy. Inset by lines, so the mask can't clip it:
-  .split .is-focus-visible { @include fx.focus-ring; }
-  &.is-lines .split .is-focus-visible { @include fx.focus-ring(-2px); }
-}
-</style>

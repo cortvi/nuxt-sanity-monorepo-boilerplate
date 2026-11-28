@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import '~/assets/scss/components/reveal/text-lines.scss';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -175,20 +176,3 @@ watch([() => isControlled.value, () => props.state?.value], () =>
   </span>
 </span>
 </template>
-
-
-<style lang="scss">
-.c-reveal-text-lines
-{
-  &.is-html
-  {
-    display: block;
-    >.split { display: block; }
-  }
-  .split>.html, .line { display: block; }
-  // Default state, the same as the `set` in `onMount`:
-  .char { opacity: 0; }
-  // Where the keyboard is, in the hidden copy:
-  .split .is-focus-visible { @include fx.focus-ring; }
-}
-</style>

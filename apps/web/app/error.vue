@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import '~/assets/scss/pages/error.scss';
 import type { NuxtError } from '#app';
 
 
@@ -23,20 +24,3 @@ usePageMeta({ title: String(props.error.status || 404) });
   </section>
 </NuxtLayout>
 </template>
-
-
-<style lang="scss">
-.p-error
-{
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  >div
-  {
-    font-size: 120rem;
-    line-height: 1;
-  }
-}
-</style>

@@ -29,7 +29,7 @@ How the tests are organized and what each project needs: [tests/README.md](tests
 - **Sanity**: GROQ queries in `app/queries/`, generated types in `@repo/sanity` (`packages/sanity/types.ts`), `composeSanitySeo` for SEO data, and Sanity image support in `<MediaAsset>`
 - **GSAP**: ScrollTrigger and ScrollSmoother (client plugin and composables; ScrollTo and other addons stubbed for opt-in)
 - **Page transitions**: global middleware with loader and site state; after each client-side navigation the layout moves focus to `<main>` and `<NuxtRouteAnnouncer>` announces the title
-- **SCSS**: variables, typography mixins, breakpoints, and component styles with auto-imported partials
+- **SCSS**: variables, typography mixins, breakpoints, and component, page and layout styles in `app/assets/scss/` with auto-imported partials (see [Styles](#styles))
 - **Icons**: local custom collection under `app/assets/icon` (prefix `i`; add SVGs to the folder)
 - **Reveal components**: text/chars/lines/text mask/underline animation helpers
 - **Composables**: viewport, scroll smoother, site state, GSAP helpers, reduced motion (`useReducedMotion`), modal lifecycle, inert page and focus handling (`useModal`), closing a popover or menu on Escape and outside presses (`useDismissable`), keeping the links of animated split text clickable and showing keyboard focus on the visible copy while screen readers and the keyboard use the hidden one (`useSplitCopy`, `composables/split-copy.ts`), page meta, and utilities
@@ -41,7 +41,9 @@ How the tests are organized and what each project needs: [tests/README.md](tests
 app/
 ├── assets/scss/
 │   ├── app/             # Global styles, tokens, typography
-│   └── components/      # Per-component styles
+│   ├── components/      # Per-component styles, same path as the component
+│   ├── layouts/         # Per-layout styles
+│   └── pages/           # Per-page styles (and the error page's)
 ├── components/          # Layout, reveal, media and text components
 ├── composables/         # Shared Vue composables (incl. page-meta)
 ├── layouts/             # Default layout (ScrollSmoother wrapper)
@@ -54,6 +56,15 @@ app/
 i18n/                    # Locale messages and i18n config
 public/                  # Static assets (favicons, OG thumbnail, …)
 ```
+
+## Styles
+
+Components don't hold styles: they live in `.scss` files under `app/assets/scss/` and the component imports its file at the top of its `<script lang="ts" setup>`.
+
+- `components/<path>.scss`: same path as the component (`components/reveal/underline.vue` imports `assets/scss/components/reveal/underline.scss`)
+- `pages/<page>.scss`: a page, and `error.vue` (`pages/index.vue` imports `pages/home.scss`)
+- `layouts/<layout>.scss`: a layout
+- The only `<style>` allowed in a `.vue` file is a plain one that binds CSS variables with `v-bind()` (see `components/layout/loader.vue`). ESLint fails on any `<style>` with a `lang`, `scoped` or `module` attribute (`vue/block-lang` and `vue/enforce-style-attribute` in `packages/linting-config/eslint.mjs`)
 
 ## Before you start a new project
 

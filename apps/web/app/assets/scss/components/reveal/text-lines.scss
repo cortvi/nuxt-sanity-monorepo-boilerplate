@@ -1,0 +1,13 @@
+.c-reveal-text-lines
+{
+  &.is-html
+  {
+    display: block;
+    >.split { display: block; }
+  }
+  .split>.html, .line { display: block; }
+  // Default state, the same as the `set` in `onMount`:
+  .char { opacity: 0; }
+  // Where the keyboard is, in the hidden copy:
+  .split .is-focus-visible { @include fx.focus-ring; }
+}

@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import '~/assets/scss/layouts/default.scss';
+
+
 const route = useRoute();
 const vp = useViewport();
 const siteState = useSiteState();
@@ -55,33 +58,3 @@ watch(siteState.isRevealed, isRevealed =>
   </Body>
 </Html>
 </template>
-
-
-<style lang="scss">
-#smooth-wrapper
-{
-  height: 100%;
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  overflow: hidden;
-  >#smooth-content
-  {
-    transition: filter 0.8s;
-    perspective: none;
-    transform-style: flat;
-    backface-visibility: hidden;
-    html.is-modal-open & { filter: blur(5px); }
-    >main
-    {
-      min-height: 100vh;
-      html:not(.is-touch) & { overflow: hidden; }
-      // Script focuses it after a navigation. The ring is inset, so it stays in the viewport:
-      &:focus-visible { @include fx.focus-ring(-2px); }
-    }
-  }
-}
-</style>
