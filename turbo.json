@@ -20,6 +20,7 @@
       "cache": false
     },
     "typecheck": {},
+    "test": {},
     "typegen": {
       "cache": false
     }
