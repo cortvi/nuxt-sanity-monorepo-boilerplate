@@ -15,7 +15,7 @@ if (!import.meta.env.NUXT_SANITY_PROJECT_ID) {
 }
 
 
-const isReplayingAnimations = import.meta.env.REPLAY_ANIMATIONS === 'true';
+const isReplayingAnimations = import.meta.env.NUXT_REPLAY_ANIMATIONS === 'true';
 
 
 // https://nuxt.com/docs/api/configuration/nuxt-config

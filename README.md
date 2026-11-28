@@ -133,9 +133,9 @@ Titles go through `formatTitle` (`packages/sanity/seo.ts`), so the site and the 
 - `NUXT_SITE_URL` (required): public site URL, used for the default OG image, i18n SEO links (`baseUrl`) and the sitemap
 - `NUXT_SANITY_PROJECT_ID` (required): Sanity project ID
 - `NUXT_SANITY_DATASET`: Sanity dataset (`development` in the example)
-- `REPLAY_ANIMATIONS`: set to `true` to make scroll reveals replay (reset and play again when scrolled back) in production builds, as they already do in dev. Empty or any other value keeps them playing once. See `ONCE_UNLESS_REPLAYING` in `apps/web/app/utils/gsap.ts`
+- `NUXT_REPLAY_ANIMATIONS`: set to `true` to make scroll reveals replay (reset and play again when scrolled back) in production builds, as they already do in dev. Empty or any other value keeps them playing once. See `ONCE_UNLESS_REPLAYING` in `apps/web/app/utils/gsap.ts`
 
-These are read in `nuxt.config.ts` when the app builds (or the dev server starts), so set them before building and rebuild after changing them; they are not runtime-config overrides.
+These are read in `nuxt.config.ts` when the app builds (or the dev server starts), so set them before building and rebuild after changing them; they are not runtime-config overrides. They are named `NUXT_*` because `turbo.json`'s `globalEnv` only lets `NUXT_*` and `SANITY_STUDIO_*` reach a build task (and its cache key): any other variable is dropped.
 
 `apps/cms/.env`:
 

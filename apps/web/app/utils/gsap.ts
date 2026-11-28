@@ -4,7 +4,7 @@ const IS_REPLAYING = import.meta.dev || __REPLAY_ANIMATIONS__;
 
 /**
  * ScrollTrigger options that play an animation once. In dev, or when
- * `__REPLAY_ANIMATIONS__` is set (`REPLAY_ANIMATIONS=true`), it resets when
+ * `__REPLAY_ANIMATIONS__` is set (`NUXT_REPLAY_ANIMATIONS=true`), it resets when
  * scrolled back so it can replay.
  * `once` only kills the trigger when it reaches its end, so `onLeaveBack` still fires when
  * scrolling back above the start before that: wrap the callbacks that hide a reveal again
