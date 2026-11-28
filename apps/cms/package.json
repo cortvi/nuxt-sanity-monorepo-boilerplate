@@ -13,25 +13,25 @@
   },
   "dependencies": {
     "@repo/sanity": "workspace:*",
-    "@sanity/icons": "^5.2.3",
-    "@sanity/language-filter": "^5.0.23",
-    "@sanity/themer": "^0.10.3",
-    "@sanity/ui": "4.4.10",
-    "@sanity/vision": "^6.22.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "sanity": "^6.22.0",
-    "sanity-plugin-internationalized-array": "^5.3.9",
-    "sanity-plugin-media": "^6.6.3",
-    "styled-components": "^6.6.0"
+    "@sanity/icons": "^5.4.0",
+    "@sanity/language-filter": "^5.0.24",
+    "@sanity/themer": "^0.11.0",
+    "@sanity/ui": "4.4.14",
+    "@sanity/vision": "^6.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.25.0",
+    "sanity-plugin-internationalized-array": "^5.3.10",
+    "sanity-plugin-media": "^6.6.5",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@repo/linting-config": "workspace:*",
     "@sanity/eslint-config-studio": "^7.0.0",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
-    "eslint": "^10.14.0",
-    "stylelint": "^18.0.0",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "eslint": "^10.15.0",
+    "stylelint": "^18.1.0",
     "typescript": "^6.0.3"
   }
 }

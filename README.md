@@ -71,6 +71,7 @@ Run from the root; Turborepo runs the task in every app that defines it.
 - `pnpm lint` / `pnpm lint:fix`: run ESLint, then Stylelint on the SCSS and Vue styles of both apps (Stylelint enforces the SCSS property order, double quotes, a 95-character line limit and a few more rules, see `packages/linting-config/stylelint.mjs`)
 - `pnpm typecheck`: type-check both apps
 - `pnpm typegen`: extract the Studio schema and regenerate GROQ types
+- `pnpm clean`: delete everything gitignored and generated (`node_modules`, build output, caches, logs) to get back to a fresh clone, then run `pnpm install`; `.env` files are kept. Add `--lockfile` (`pnpm clean --lockfile`) to delete `pnpm-lock.yaml` too
 
 Use `pnpm --filter <web|cms> <script>` to run anything else in one app (e.g. `pnpm --filter cms run deploy`; `run` is required because `deploy` is also a built-in pnpm command).
 
@@ -81,7 +82,7 @@ Use `pnpm --filter <web|cms> <script>` to run anything else in one app (e.g. `pn
 - `seo` (object): localized title (with an "Ignore site format" toggle) and description, and a share image (cropped to 1200×630, respecting the editor's crop and hotspot)
 - `defaultSeo` (object): `seo` plus the site title format
 
-`<MediaAsset>` takes a Sanity image object as `source` and builds its URLs with `@sanity/image-url` (respecting crop and hotspot); pass the asset's LQIP (`asset->metadata.lqip`) as `blurUpThumb` for the blur-up placeholder.
+`<MediaAsset>` takes a Sanity image object as `source` and builds its URLs with `@sanity/image-url` (respecting crop and hotspot). Queries project images with `IMAGE_FRAGMENT` (adds `lqip` from `asset->metadata.lqip`) and `toMediaImage` maps them to `MediaAsset` data (`source` + `blurUpThumb`) for the blur-up placeholder.
 
 Singletons are locked to a fixed document ID (`settings`, `home`) through `structure.ts` and can't be created from the "new document" menu or deleted from the Studio.
 
@@ -129,6 +130,7 @@ Titles go through `formatTitle` (`packages/sanity/seo.ts`), so the site and the 
 - `NUXT_SITE_URL` (required): public site URL, used for the default OG image, i18n SEO links (`baseUrl`) and the sitemap
 - `NUXT_SANITY_PROJECT_ID` (required): Sanity project ID
 - `NUXT_SANITY_DATASET`: Sanity dataset (`development` in the example)
+- `REPLAY_ANIMATIONS`: set to `true` to make scroll reveals replay (reset and play again when scrolled back) in production builds, as they already do in dev. Empty or any other value keeps them playing once. See `ONCE_UNLESS_DEV` in `apps/web/app/utils/gsap.ts`
 
 These are read in `nuxt.config.ts` when the app builds (or the dev server starts), so set them before building and rebuild after changing them; they are not runtime-config overrides.
 
