@@ -42,7 +42,7 @@ app/
 ├── assets/scss/
 │   ├── app/             # Global styles, tokens, typography
 │   ├── components/      # Per-component styles, same path as the component
-│   ├── layouts/         # Per-layout styles
+│   ├── layout/          # Per-layout styles
 │   └── pages/           # Per-page styles (and the error page's)
 ├── components/          # Layout, reveal, media and text components
 ├── composables/         # Shared Vue composables (incl. page-meta)
@@ -63,7 +63,7 @@ Components don't hold styles: they live in `.scss` files under `app/assets/scss/
 
 - `components/<path>.scss`: same path as the component (`components/reveal/underline.vue` imports `assets/scss/components/reveal/underline.scss`)
 - `pages/<page>.scss`: a page, and `error.vue` (`pages/index.vue` imports `pages/home.scss`)
-- `layouts/<layout>.scss`: a layout
+- `layout/<layout>.scss`: a layout (`layouts/default.vue` imports `layout/default.scss`)
 - The only `<style>` allowed in a `.vue` file is a plain one that binds CSS variables with `v-bind()` (see `components/layout/loader.vue`). ESLint fails on any `<style>` with a `lang`, `scoped` or `module` attribute (`vue/block-lang` and `vue/enforce-style-attribute` in `packages/linting-config/eslint.mjs`)
 
 ## Before you start a new project
@@ -96,7 +96,7 @@ Uncomment and configure the `@nuxt/fonts` block: font families, weights, preload
 
 ### 6. Inline styles: `nuxt.config.ts`
 
-Review `features.inlineStyles`: the predicate decides which styles are inlined for faster first paint. It receives the path of the file that imports the stylesheet. Adjust the path/name checks for your component set.
+Review `features.inlineStyles`: the predicate decides which styles are inlined for faster first paint. Its `id` is the path of the `.vue` file that imports the stylesheet (e.g. `app/components/layout/loader.vue`), not the path of the `.scss` file: the stylesheet's own path alone never inlines it. So a component's folder and file names are what the checks match (`/layout/` covers `components/layout/` and `/layouts/` covers `layouts/`). Adjust them for your component set.
 
 ### 7. GSAP plugins: `app/plugins/gsap.client.ts`
 

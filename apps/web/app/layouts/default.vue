@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import '~/assets/scss/layouts/default.scss';
+import '~/assets/scss/layout/default.scss';
 
 
 const route = useRoute();

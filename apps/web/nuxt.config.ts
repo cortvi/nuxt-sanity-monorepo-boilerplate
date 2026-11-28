@@ -121,6 +121,8 @@ export default defineNuxtConfig({
     {
       const isInline = (id != undefined) && (
         id.includes('hero') ||
+        // The importing `.vue` file decides: `components/layout/` and `layouts/`:
+        id.includes('/layout/') ||
         id.includes('/layouts/') ||
         id.includes('/button/') ||
         id.includes('/reveal/') ||
