@@ -3,13 +3,14 @@ const route = useRoute();
 const vp = useViewport();
 const siteState = useSiteState();
 const scrollSmoother = useScrollSmoother();
+const main = useTemplateRef<HTMLElement>('main');
+let isFocusPending = false;
 
 const classHtml = computed(() => ({
   'is-loading': siteState.isLoading.value,
   'is-navigating': siteState.isNavigating.value,
   'is-menu-open': siteState.isMenuOpen.value,
   'is-modal-open': siteState.isModalOpen.value,
-  'no-scrollbar': siteState.isLoading.value,
   'is-touch': vp.isTouch.value,
 }));
 
@@ -22,6 +23,19 @@ watch(() => route.path, () =>
   siteState.isMenuOpen.value = false;
   siteState.isModalOpen.value = false;
 });
+// After a client-side navigation, keyboard and screen reader users continue from the
+// new page instead of the link they used (not on the first load, which has no
+// navigation):
+watch(siteState.isNavigating, isNavigating =>
+{
+  if (isNavigating) isFocusPending = true;
+});
+watch(siteState.isRevealed, isRevealed =>
+{
+  if (!isRevealed || !isFocusPending) return;
+  isFocusPending = false;
+  main.value?.focus({ preventScroll: true });
+});
 </script>
 
 
@@ -30,7 +44,7 @@ watch(() => route.path, () =>
   <Body>
     <div id="smooth-wrapper">
       <div id="smooth-content">
-        <main>
+        <main ref="main" tabindex="-1">
           <slot />
         </main>
       </div>
@@ -65,6 +79,8 @@ watch(() => route.path, () =>
     {
       min-height: 100vh;
       html:not(.is-touch) & { overflow: hidden; }
+      // Only script focuses it, after a navigation: a ring around the whole page is noise
+      &:focus-visible { outline: none; }
     }
   }
 }

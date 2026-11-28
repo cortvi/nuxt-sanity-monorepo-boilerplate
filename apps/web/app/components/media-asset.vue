@@ -61,7 +61,10 @@ const tryPlayVideo = async () =>
 };
 
 
-const props = defineProps<MediaAssetProps>();
+const props = withDefaults(defineProps<MediaAssetProps>(), {
+  tag: 'div',
+  loading: 'lazy',
+});
 const pictureRoot = useTemplateRef('picture-root');
 const videoRoot = useTemplateRef('video-root');
 const videoElement = ref<HTMLVideoElement>();
@@ -156,10 +159,10 @@ const videoProps = computed(() =>
     preload: props.preload ?? 'auto',
   };
 });
-const style = computed(() => ({
-  'fixed-dimensions': !props.autoWidth && !props.autoHeight,
-  'is-auto-width': props.autoWidth,
-  'is-auto-height': props.autoHeight,
+const classes = computed(() => ({
+  'is-fixed-dimensions': !props.isAutoWidth && !props.isAutoHeight,
+  'is-auto-width': props.isAutoWidth,
+  'is-auto-height': props.isAutoHeight,
 }));
 
 
@@ -183,7 +186,7 @@ defineExpose({
 
 
 <template>
-<div class="c-media-asset" :class="style">
+<component :is="tag" class="c-media-asset" :class="classes">
 
   <template v-if="type === 'image'">
     <picture
@@ -193,11 +196,17 @@ defineExpose({
       <template v-for="src in responsive?.sources ?? []" :key="src.breakpoint">
         <source :srcset="src.url" :media="`(width > ${src.breakpoint}px)`" />
       </template>
-      <img :src="responsive?.fallback" :alt="alt ?? undefined" />
+      <img
+        :src="responsive?.fallback"
+        :alt="alt ?? undefined"
+        :loading
+        decoding="async"
+      />
     </picture>
     <img class="thumbnail"
       :class="{ 'is-loaded': hasImageLoaded }"
-      :src="blurUpThumb" alt=""
+      :src="blurUpThumb"
+      alt=""
       v-if="blurUpThumb"
     />
   </template>
@@ -230,5 +239,5 @@ defineExpose({
     />
   </template>
 
-</div>
+</component>
 </template>

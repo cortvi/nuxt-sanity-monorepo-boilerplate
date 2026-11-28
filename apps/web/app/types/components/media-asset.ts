@@ -36,6 +36,13 @@ export type MediaVideoProps = MediaVideo & {
   preload?: 'none' | 'metadata' | 'auto'
 };
 export type MediaAssetProps = (MediaImageProps | MediaVideoProps) & {
-  autoWidth?: boolean
-  autoHeight?: boolean
+  isAutoWidth?: boolean
+  isAutoHeight?: boolean
+  /** Root element. Use `span` inside a `<button>`, where a `<div>` is invalid */
+  tag?: 'div' | 'span'
+  /**
+   * Images only: `eager` for the ones in the first viewport, which would otherwise wait for
+   * the browser to find out they are visible. Defaults to `lazy`
+   */
+  loading?: 'lazy' | 'eager'
 };

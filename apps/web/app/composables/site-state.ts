@@ -1,3 +1,9 @@
+/**
+ * Shared state of the site.
+ * @returns The state flags (`isLoading`, `isNavigating`, `isRevealed`, `isMenuOpen`,
+ * `isModalOpen` and `isRefreshingGsap`) and `hasScroll`, derived from the ones that block
+ * scrolling.
+ */
 export const useSiteState = () =>
 {
   const isLoading = useState('is-loading', () => true);

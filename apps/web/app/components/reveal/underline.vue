@@ -3,28 +3,35 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 
 const props = defineProps<{
-  revealed?: boolean
+  isRevealed?: boolean
   state?: { value: boolean }
 }>();
 const root = useTemplateRef<HTMLElement>('root');
-const innerState = ref(props.state?.value ?? false);
+const isOn = ref(props.state?.value ?? false);
 let trigger: ScrollTrigger | undefined;
 
 const isControlled = computed(() => props.state !== undefined);
+const isReduced = useReducedMotion();
 
 
 useGsap({
   scope: root,
   onReady: () =>
   {
-    if (!props.revealed || isControlled.value) return;
+    if (!props.isRevealed || isControlled.value) return;
+    // Reduced motion shows the end state, so there is nothing to trigger:
+    if (isReduced.value)
+    {
+      isOn.value = true;
+      return;
+    }
     if (trigger) trigger.kill();
     trigger = ScrollTrigger.create({
       trigger: root.value,
       start: 'top bottom+=100',
       ...ONCE_UNLESS_DEV,
-      onLeaveBack: () => innerState.value = false,
-      onEnter: () => innerState.value = true,
+      onLeaveBack: getIfReplaying(() => isOn.value = false),
+      onEnter: () => isOn.value = true,
     });
   },
 });
@@ -32,7 +39,7 @@ useGsap({
 watch([() => isControlled.value, () => props.state?.value], () =>
 {
   if (!isControlled.value) return;
-  innerState.value = props.state!.value;
+  isOn.value = props.state!.value;
 });
 </script>
 
@@ -40,7 +47,7 @@ watch([() => isControlled.value, () => props.state?.value], () =>
 <template>
 <span class="c-reveal-underline" ref="root">
   <slot />
-  <span class="line" :class="{ 'is-on': innerState }" />
+  <span class="line" :class="{ 'is-on': isOn }" />
 </span>
 </template>
 
@@ -62,6 +69,7 @@ watch([() => isControlled.value, () => props.state?.value], () =>
     transform: scale(0, 0.5);
     transform-origin: right center;
     transition: transform 0.5s;
+    @include fx.reduced-motion { transition: none; }
   }
   &:hover>.line, >.line.is-on
   {

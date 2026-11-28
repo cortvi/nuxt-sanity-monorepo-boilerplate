@@ -2,6 +2,24 @@ import type { WatchSource } from 'vue';
 import { gsap } from 'gsap';
 
 
+/**
+ * Runs GSAP code in `gsap.context`s scoped to a component root. They are reverted
+ * when the scope is lost and on unmount.
+ * Keeps two separate contexts, one for `onMount` and one for `onReady`, so reverting
+ * one doesn't undo the other's state.
+ * @param options.scope - Root element the contexts are scoped to. Nothing runs while
+ * it is empty.
+ * @param options.onMount - Called when the component is mounted, and again whenever
+ * `sources` change.
+ * @param options.onReady - Called on the first reveal (`isRevealed`), and again
+ * whenever `scope` or `sources` change, also if they changed while hidden.
+ * @param options.sources - Extra sources that re-create the contexts when they change.
+ * @param options.recreateOnReveal - Whether every reveal (`isRevealed` turning true,
+ * e.g. on each page transition) reverts and re-creates the `onReady` context.
+ * Defaults to `false`: the context is kept, so persistent components (the logo) don't
+ * lose a finished animation.
+ * @returns `{ revert }`, which reverts both contexts.
+ */
 export const useGsap = (options: {
   scope: Ref<HTMLElement | undefined | null>
   /**
@@ -15,6 +33,11 @@ export const useGsap = (options: {
    */
   onMount?: gsap.ContextFunc
   sources?: WatchSource | WatchSource[]
+  /**
+   * Re-create the onReady context on every reveal, not only when scope or sources change.
+   * @default false
+   */
+  recreateOnReveal?: boolean
 }) =>
 {
   // Separate contexts, so reverting one callback doesn't undo the other's state:
@@ -34,6 +57,8 @@ export const useGsap = (options: {
   {
     mountCtx?.revert();
     readyCtx?.revert();
+    // So the next reveal or scope return creates it again:
+    readyCtx = undefined;
   };
 
 
@@ -69,23 +94,36 @@ export const useGsap = (options: {
   if (options.onReady)
   {
     const { isRevealed } = useSiteState();
-    const sources: WatchSource[] = [
-      options.scope,
-      isRevealed,
-    ];
+    const sources: WatchSource[] = [options.scope];
     if (options.sources) sources.push(...(
       Array.isArray(options.sources) ?
         options.sources :
         [options.sources]
     ));
-    watch(sources, () =>
+
+    // Set when scope or sources change, and kept until the context is re-created
+    // (it can change while hidden):
+    let isReadyStale = false;
+    const runReady = () =>
     {
       if (!options.scope.value || !isRevealed.value) return;
+
+      // A reveal alone keeps the existing context, unless asked to re-create it:
+      if (readyCtx && !isReadyStale && !options.recreateOnReveal) return;
+
+      isReadyStale = false;
       readyCtx = createContext(readyCtx, options.onReady!, options.scope.value);
+    };
+
+    watch(sources, () =>
+    {
+      isReadyStale = true;
+      runReady();
     }, {
       flush: 'post',
       immediate: true,
     });
+    watch(isRevealed, runReady, { flush: 'post' });
   }
 
 

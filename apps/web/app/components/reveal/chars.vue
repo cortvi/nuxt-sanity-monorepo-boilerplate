@@ -15,13 +15,15 @@ const root = useTemplateRef<HTMLElement>('root');
 let timeline: gsap.core.Timeline;
 
 const isControlled = computed(() => props.state !== undefined);
+const isReduced = useReducedMotion();
 
 
 useGsap({
   scope: root,
   onReady: () =>
   {
-    if (isControlled.value) return;
+    // Reduced motion shows the end state, so there is nothing to trigger:
+    if (isControlled.value || isReduced.value) return;
     const trigger = ScrollTrigger.create({
       trigger: root.value,
       start: 'top bottom+=100',
@@ -32,6 +34,8 @@ useGsap({
   },
   onMount: () =>
   {
+    // Reduced motion shows the end state: no default state to animate from:
+    if (isReduced.value) return;
     // Default state:
     gsap.set('.char', { opacity: 0 });
     timeline = gsap.timeline({
@@ -67,7 +71,7 @@ useGsap({
 
 watch([() => isControlled.value, () => props.state?.value], () =>
 {
-  if (!isControlled.value) return;
+  if (!isControlled.value || !timeline) return;
   if (props.state!.value) timeline.play(0);
   else timeline.revert();
 });

@@ -1,23 +1,22 @@
 <script lang="ts" setup>
 import '~/assets/scss/pages/home.scss';
-import { HOME_QUERY } from '~/queries/home';
-import type { HOME_QUERY_RESULT } from '@repo/sanity';
 
 
-const { locale } = useI18n();
-const { data: pageData } = await useSanityQuery<HOME_QUERY_RESULT>(
-  HOME_QUERY, { locale }
-);
+// Runs before the layout renders, so the data is there on the first server pass:
+definePageMeta({ middleware: () => usePageHome().fetch() });
 
 
-usePageMeta(composeSanitySeo(pageData?.value?.seo));
+const { data } = usePageHome();
+
+
+usePageMeta(composeSanitySeo(() => data.value?.seo));
 </script>
 
 
 <template>
 <div class="p-home">
   <h1>
-    {{ pageData?.title }}
+    {{ data?.title }}
   </h1>
 </div>
 </template>

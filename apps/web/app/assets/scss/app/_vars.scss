@@ -1,8 +1,10 @@
 :root
 {
   /* App surface */
-  --html-color: var(/* TODO: Choose default text color */);
-  --html-bg: var(/* TODO: Choose default background color */);
+  /* TODO: Choose default text color */
+  --html-color: #000000;
+  /* TODO: Choose default background color */
+  --html-bg: #ffffff;
 
   /* Animation */
   --the-curve: cubic-bezier(.785, .135, .15, .86);

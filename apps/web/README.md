@@ -21,14 +21,14 @@ Run with `pnpm --filter web <script>`, or from this folder with `pnpm <script>`.
 
 ## What's included
 
-- **Nuxt modules**: `@nuxt/eslint`, `@nuxt/fonts`, `@nuxt/hints`, `@nuxt/icon`, `@nuxtjs/i18n`, `@nuxtjs/sanity`, `@nuxtjs/sitemap`
+- **Nuxt modules**: `@nuxt/eslint`, `@nuxt/fonts`, `@nuxt/icon`, `@nuxtjs/i18n`, `@nuxtjs/sanity`, `@nuxtjs/sitemap`
 - **Sanity**: GROQ queries in `app/queries/`, generated types in `@repo/sanity` (`packages/sanity/types.ts`), `composeSanitySeo` for SEO data, and Sanity image support in `<MediaAsset>`
 - **GSAP**: ScrollTrigger and ScrollSmoother (client plugin and composables; ScrollTo and other addons stubbed for opt-in)
-- **Page transitions**: global middleware with loader and site state
+- **Page transitions**: global middleware with loader and site state; after each client-side navigation the layout moves focus to `<main>` and `<NuxtRouteAnnouncer>` announces the title
 - **SCSS**: variables, typography mixins, breakpoints, and component styles with auto-imported partials
 - **Icons**: local custom collection under `app/assets/icon` (prefix `i`; add SVGs to the folder)
 - **Reveal components**: text/chars/lines/underline animation helpers
-- **Composables**: viewport, scroll smoother, site state, GSAP helpers, page meta, and utilities
+- **Composables**: viewport, scroll smoother, site state, GSAP helpers, reduced motion (`useReducedMotion`), modal lifecycle, inert page and focus handling (`useModal`), closing a popover or menu on Escape and outside presses (`useDismissable`), page meta, and utilities
 
 ## Project structure
 
@@ -72,40 +72,37 @@ Set `app.head.bodyAttrs.class` to the project's default typography utility (e.g.
 
 Uncomment and configure the `@nuxt/fonts` block: font families, weights, preload, and disable unused providers.
 
-### 5. Scrollbar styling: `app/assets/scss/app/_scrollbars.scss`
-
-Choose custom scrollbar styles or keep the `.no-scrollbar` helper only.
-
-### 6. i18n: `nuxt.config.ts`, `i18n/`, `app/types/i18n/`
+### 5. i18n: `nuxt.config.ts`, `i18n/`, `app/types/i18n/`
 
 - Review `i18n` in `nuxt.config.ts`: it ships with the `prefix` strategy; locales (`en`, `es`) and the default locale come from `packages/sanity/locales.ts`
 - Add locale files under `i18n/locales/` (registered in `i18n/i18n.config.ts`) and extend the `LocaleTexts` type in `app/types/i18n/app.ts`
 - To add or remove a locale, follow the steps in the [root README](../../README.md#localization)
 
-### 7. Inline styles: `nuxt.config.ts`
+### 6. Inline styles: `nuxt.config.ts`
 
 Review `features.inlineStyles`: the predicate decides which component styles are inlined for faster first paint. Adjust the path/name checks for your component set.
 
-### 8. GSAP plugins: `app/plugins/gsap.client.ts`
+### 7. GSAP plugins: `app/plugins/gsap.client.ts`
 
 Register only the GSAP addons the project needs (ScrollTo, DrawSVG, CustomEase, Draggable, Flip, …). ScrollSmoother settings (`smooth`, `effects`, etc.) can be tuned here too.
 
-### 9. SEO: `packages/sanity/seo.ts` and `app/composables/page-meta.ts`
+### 8. SEO: `packages/sanity/seo.ts`, `app/composables/page-meta.ts` and `nuxt.config.ts`
 
-`app.vue` (and `error.vue`, which replaces it on errors) calls `usePageMeta`: it sets the default SEO from the Sanity `settings` document plus the site-wide tags. Pages call `usePageMeta` with only their own values, so anything they leave empty falls back to those defaults (see [SEO](../../README.md#seo) in the root README).
+`app.vue` (and `error.vue`, which replaces it on errors) calls `usePageMeta`: it sets the default SEO from the Sanity `settings` document (title, description, Open Graph and Twitter tags). The locale tags (`lang`, hreflang, canonical, `og:locale`) come from i18n strict SEO (`i18n.experimental.strictSeo`), so don't call `useLocaleHead`: it throws in strict mode. Pages call `usePageMeta` with only their own values, so anything they leave empty falls back to those defaults (see [SEO](../../README.md#seo) in the root README).
 
 - Set `siteName` and `fallbackTitleFormat` in `packages/sanity/seo.ts` (editors can override the format from Settings)
-- Set the default OG image, meta colors and favicons in `usePageMeta`
+- Set the default OG image in `usePageMeta`
+- Set the meta colors and favicons in `app.head` (`nuxt.config.ts`)
 
-### 10. Public assets: `public/`
+### 9. Public assets: `public/`
 
-Add favicons under `public/favicon/` and an OG thumbnail at `public/thumbnail.jpg` (both referenced by `usePageMeta`).
+Add favicons under `public/favicon/` and an OG thumbnail at `public/thumbnail.jpg` (the favicons are referenced by `app.head` in `nuxt.config.ts`, the thumbnail by `usePageMeta`).
 
-### 11. Error page: `app/error.vue`
+### 10. Error page: `app/error.vue`
 
 Replace the minimal status-code placeholder with a styled error view.
 
-### 12. Locale copy: `i18n/locales/`
+### 11. Locale copy: `i18n/locales/`
 
 Replace placeholder strings and expand the `LocaleTexts` type as you add keys.
 

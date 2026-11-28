@@ -6,9 +6,10 @@ defineProps<{
 
 
 <template>
-<span class="c-text-breaker" :aria-label="text">
-  <span class="char" v-for="(c, i) in text" :key="c + i" aria-hidden="true">
-    {{ c }}
+<span class="c-text-breaker">
+  <span class="visually-hidden">{{ text }}</span>
+  <span class="char" v-for="(char, index) in text" :key="char + index" aria-hidden="true">
+    {{ char }}
   </span>
 </span>
 </template>

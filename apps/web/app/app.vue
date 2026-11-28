@@ -17,6 +17,7 @@ usePageMeta().defaultValues.value = {
 
 
 <template>
+<NuxtRouteAnnouncer />
 <NuxtLayout>
   <NuxtPage />
 </NuxtLayout>

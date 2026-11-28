@@ -1,7 +1,6 @@
 @use "sass:meta";
 @use "~/assets/scss/app/vars";
 @use "~/assets/scss/app/reset";
-@use "~/assets/scss/app/scrollbars";
 
 
 html
@@ -19,9 +18,15 @@ html
     background-color: var(--html-bg);
     overscroll-behavior-y: none;
   }
-  // stylelint-disable-next-line declaration-no-important --
-  // Used only when we want to hide the window scrollbar
-  &.no-scrollbar { overflow: hidden !important; }
+
+  // Blocks scrolling while loading. The scrollbar stays visible: hiding it changes the
+  // viewport width and makes the page blink when it comes back:
+  &.is-loading
+  {
+    // ScrollTrigger sets an inline `overflow-y` on `<html>` while it pins:
+    // stylelint-disable-next-line declaration-no-important -- Beats an inline style
+    overflow: hidden !important;
+  }
 }
 
 

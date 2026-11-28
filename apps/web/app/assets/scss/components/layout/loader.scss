@@ -1,7 +1,7 @@
 .c-layout-loader
 {
-  background-color: var(--html-bg);
   @include fx.cover-parent(fixed);
+  background-color: var(--html-bg);
   z-index: 99;
   transition: opacity var(--duration, 0.5s) ease-in;
   overflow: hidden;

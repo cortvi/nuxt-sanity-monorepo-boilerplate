@@ -1,3 +1,4 @@
+import type { MediaImage } from '~/types/components/media-asset';
 import type { SanitySeoDefault, SanitySeo, SeoDefaultData, SeoData } from '~/types/seo';
 import { createImageUrlBuilder, type SanityImageSource } from '@sanity/image-url';
 
@@ -24,6 +25,24 @@ export function toSanityImageUrl(
   if (options.height) image = image.height(Math.round(options.height * globalScale));
   return image.url();
 }
+
+
+/**
+ * Maps an `IMAGE_FRAGMENT` result to the data `MediaAsset` expects.
+ * @param image - The image, with its optional blur-up thumbnail and alt text.
+ * @returns The `MediaAsset` image data.
+ */
+export const toMediaImage = (
+  image: SanityImageSource & {
+    lqip?: string | null
+    alt?: string | null
+  }
+): MediaImage => ({
+  type: 'image',
+  source: image,
+  blurUpThumb: image.lqip,
+  alt: image.alt,
+});
 
 
 /**

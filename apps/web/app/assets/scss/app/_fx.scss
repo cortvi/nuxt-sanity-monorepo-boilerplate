@@ -60,6 +60,26 @@
 @mixin screen-md { @include breakpoint(901, "min") { @content; } }
 @mixin screen-lg { @include breakpoint(1441, "min") { @content; } }
 
+@mixin reduced-motion
+{
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+@mixin hover-motion
+{
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin fine-pointer
+{
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
 @mixin visually-hidden
 {
   height: 1px;
@@ -72,6 +92,18 @@
   margin: -1px;
   position: absolute;
   overflow: hidden;
+}
+
+@mixin focus-ring($offset: 2px, $color: currentColor)
+{
+  outline: 1px solid $color;
+  outline-offset: $offset;
+}
+
+@mixin smooth-scroll
+{
+  scroll-behavior: smooth;
+  @include reduced-motion { scroll-behavior: auto; }
 }
 
 @mixin no-scrollbar

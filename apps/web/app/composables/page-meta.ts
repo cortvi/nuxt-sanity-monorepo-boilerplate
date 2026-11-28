@@ -2,12 +2,19 @@ import { formatTitle } from '@repo/sanity';
 import type { SeoDefaultData, SeoData } from '~/types/seo';
 
 
+/**
+ * Sets the page title, description, and Open Graph and Twitter tags.
+ * Missing values fall back to the site defaults held in `defaultValues`.
+ * The locale tags (lang, hreflang, canonical, og:locale) come from i18n strict SEO,
+ * and the static ones (meta colors, favicons) from `app.head` in `nuxt.config.ts`.
+ * @param seo - SEO data of the page, a ref or getter so it can change after setup.
+ * @returns `defaultValues`, the shared state with the site-wide SEO defaults.
+ */
 export const usePageMeta = (
   seo?: MaybeRefOrGetter<Partial<SeoData> | undefined>
 ) =>
 {
   const siteConfig = useSiteConfig();
-  const i18nHead = useLocaleHead();
 
   const defaultValues = useState<Partial<SeoDefaultData>>('page-meta-default-values');
 
@@ -33,32 +40,6 @@ export const usePageMeta = (
     siteConfig.url + '/thumbnail.jpg'
   );
 
-  /* TODO: configure default meta colors */
-  const meta = computed(() => [
-    ...(i18nHead.value.meta || []),
-    { name: 'msapplication-TileColor', content: '#000000' },
-    { name: 'theme-color', content: '#000000' },
-  ]);
-  /* TODO: add default favicon */
-  const link = computed(() => [
-    ...(i18nHead.value.link || []),
-    { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
-    { rel: 'icon', href: '/favicon/favicon.svg', type: 'image/svg+xml' },
-    { rel: 'icon', sizes: '16x16', href: '/favicon/16.png', type: 'image/png' },
-    { rel: 'icon', sizes: '32x32', href: '/favicon/32.png', type: 'image/png' },
-    { rel: 'icon', sizes: '192x192', href: '/favicon/192.png', type: 'image/png' },
-    { rel: 'icon', sizes: '512x512', href: '/favicon/512.png', type: 'image/png' },
-    { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon/apple-touch.png', type: 'image/png' },
-  ]);
-
-
-  useHead({
-    htmlAttrs: { ...i18nHead.value.htmlAttrs },
-    title,
-    meta,
-    link,
-  });
-
   useSeoMeta({
     title,
     description,
@@ -77,5 +58,7 @@ export const usePageMeta = (
   });
 
 
-  return { defaultValues };
+  return {
+    defaultValues,
+  };
 };

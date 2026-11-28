@@ -1,8 +1,9 @@
 .c-media-asset
 {
   position: relative;
+  display: block;
   overflow: hidden;
-  &.fixed-dimensions
+  &.is-fixed-dimensions
   {
     >*, img, video { @include fx.cover-parent; }
     img, video { object-fit: cover; }
@@ -31,7 +32,13 @@
     --media-object-size: cover;
     --media-object-fit: cover;
   }
-  picture:not(.is-loaded) { display: none; }
+  // Out of flow so the thumbnail sizes the box, and not `display: none`, which a lazy
+  // image never loads under:
+  picture:not(.is-loaded)
+  {
+    @include fx.cover-parent;
+    opacity: 0;
+  }
   >.thumbnail
   {
     transition: opacity 0.5s ease-out, visibility 0.4s step-end;

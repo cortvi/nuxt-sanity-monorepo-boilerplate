@@ -7,7 +7,10 @@ export const titleToken = '{{title}}';
 /* TODO: configure fallback title format */
 export const fallbackTitleFormat = `${titleToken} — ${siteName}`;
 
-/** Applies the site title format to a title, unless `ignoreFormat` is set */
+/**
+ * Applies the site title format to a title, unless `ignoreFormat` is set.
+ * The title goes in every token of the format, as typed (`$` sequences included).
+ */
 export const formatTitle = (
   title: string,
   { format, ignoreFormat }: {
@@ -17,4 +20,4 @@ export const formatTitle = (
 ) =>
   ignoreFormat ?
     title :
-    (format || fallbackTitleFormat).replace(titleToken, title);
+    (format || fallbackTitleFormat).replaceAll(titleToken, () => title);

@@ -1,7 +1,14 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 
-/** WARNING: These values must be used only on client-side */
+/**
+ * Viewport size, breakpoint helpers, and the `--vh` and `--header-height` CSS variables.
+ * WARNING: These values must be used only on client-side: read them in `onMounted` or
+ * client callbacks, on the server they are placeholders.
+ * @returns `width`, `height`, `rem`, `vh` and `headerHeight` (writable computeds);
+ * `isTouch`, `isMobile`, `isMobileOrTouch` and `isDesktop`; the `isThin`, `isShort`
+ * and `remToPx` helpers; and `select` and `selectFrom`, which pick a value by breakpoint.
+ */
 export const useViewport = () =>
 {
   const _isFirstTime = useState('viewport-is-first-time', () => true);

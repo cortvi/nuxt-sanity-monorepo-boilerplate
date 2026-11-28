@@ -15,6 +15,9 @@ if (!import.meta.env.NUXT_SANITY_PROJECT_ID) {
 }
 
 
+const replayAnimations = import.meta.env.REPLAY_ANIMATIONS === 'true';
+
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: apiVersion,
@@ -23,7 +26,6 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/fonts',
-    '@nuxt/hints',
     '@nuxt/icon',
     '@nuxtjs/i18n',
     '@nuxtjs/sanity',
@@ -35,6 +37,21 @@ export default defineNuxtConfig({
     head: {
       /* TODO: Choose default text class */
       bodyAttrs: { class: '' },
+      /* TODO: configure default meta colors */
+      meta: [
+        { name: 'msapplication-TileColor', content: '#000000' },
+        { name: 'theme-color', content: '#000000' },
+      ],
+      /* TODO: add default favicon */
+      link: [
+        { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
+        { rel: 'icon', href: '/favicon/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', sizes: '16x16', href: '/favicon/16.png', type: 'image/png' },
+        { rel: 'icon', sizes: '32x32', href: '/favicon/32.png', type: 'image/png' },
+        { rel: 'icon', sizes: '192x192', href: '/favicon/192.png', type: 'image/png' },
+        { rel: 'icon', sizes: '512x512', href: '/favicon/512.png', type: 'image/png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon/apple-touch.png', type: 'image/png' },
+      ],
     },
   },
   icon: {
@@ -65,8 +82,7 @@ export default defineNuxtConfig({
   //     adobe: false,
   //     fontshare: false,
   //     google: false,
-  //     typekit: false,
-  //     vercel: false,
+  //     npm: false,
   //     fontsource: false,
   //     googleicons: false,
   //   },
@@ -95,6 +111,9 @@ export default defineNuxtConfig({
       useCookie: true,
       redirectOn: 'root',
     },
+    experimental: {
+      strictSeo: true,
+    },
   },
   /* TODO: Choose inline styles */
   features: {
@@ -111,6 +130,9 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    define: {
+      __REPLAY_ANIMATIONS__: JSON.stringify(replayAnimations),
+    },
     css: {
       preprocessorOptions: {
         scss: {
@@ -122,11 +144,10 @@ export default defineNuxtConfig({
       },
     },
   },
-  hints: {
-    features: {
-      hydration: false,
-      lazyLoad: { logs: false },
-      webVitals: { logs: false },
+  typescript: {
+    nodeTsConfig: {
+      // The e2e tests and the vitest config run in node:
+      include: ['../tests/**/*.ts', '../vitest.config.ts'],
     },
   },
 });

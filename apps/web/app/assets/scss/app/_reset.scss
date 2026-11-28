@@ -5,48 +5,48 @@
 */
 
 /* Displays for HTML 5 */
-article, aside, audio, command, datagrid, details, dialog, embed, 
+article, aside, audio, command, datagrid, details, dialog, embed,
 figcaption, figure, footer, header, hgroup, menu, nav, section, summary,
 video, wbr {
-	display: block;
+  display: block;
 }
 
 bdi, figcaption, keygen, mark, meter, progress, rp, rt, ruby, time {
-	display: inline;
+  display: inline;
 }
 
 /* Deprecated tags */
 acronym, applet, big, center, dir, font, frame, frameset, noframes, s,
 strike, tt, u, xmp {
-	display: none;
+  display: none;
 }
 
 /* Reset styles for all structural tags */
 a, abbr, area, article, aside, audio, b, bdo, blockquote, body,
-button:not(.blossom-dot),
-canvas, caption, cite, code, col, colgroup, command, datalist, dd, del, 
+button,
+canvas, caption, cite, code, col, colgroup, command, datalist, dd, del,
 details, dialog, dfn, div, dl, dt, em, embed, fieldset, figure, form,
-h1, h2, h3, h4, h5, h6, head, header, hgroup, hr, html, i, iframe, img, 
+h1, h2, h3, h4, h5, h6, head, header, hgroup, hr, html, i, iframe, img,
 input, ins, keygen, kbd, label, legend, li, map, mark, menu, meter, nav,
 noscript, object, ol, optgroup, option, output, p, param, pre, progress,
-q, rp, rt, ruby, samp, section, select, small, strong, sub, sup, 
+q, rp, rt, ruby, samp, section, select, small, strong, sub, sup,
 table, tbody, td, textarea, tfoot, th, thead, time, tr, ul, var, video,
-span:not(.nuxt-icon, [class^="pac-"])
+span:not(.nuxt-icon)
 {
   height: auto;
   max-width: 100%;
   color: currentColor;
-	font: inherit;
-	font-size: 100%;
-	text-align: inherit;
-	text-decoration: none;
-	border: 0;
-	background: transparent;
-	padding: 0;
-	margin: 0;
-	z-index: 1;
+  font: inherit;
+  font-size: 100%;
+  text-align: inherit;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  z-index: 1;
   appearance: none;
-	vertical-align: baseline;
+  vertical-align: baseline;
 }
 
 /* Miscellaneous resets */
@@ -67,28 +67,27 @@ html {
 
 body {
   flex: 1;
-	line-height: 1;
+  line-height: 1;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
-  -webkit-font-smoothing: subpixel-antialiased;
 }
 
 ol, ul {
-	list-style: none;
+  list-style: none;
 }
 
 blockquote, q {
-	quotes: none;
+  quotes: none;
 }
 
 blockquote:before, blockquote:after, q:before, q:after {
-	content: "";
-	content: none;
+  content: "";
+  content: none;
 }
 
 table {
-	border-collapse: collapse;
-	border-spacing: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
 }
 
 img, picture, video, canvas, svg {
