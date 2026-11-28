@@ -23,8 +23,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 
-const SCRIPT_PATH = fileURLToPath(import.meta.url);
-const ROOT = resolve(dirname(SCRIPT_PATH), '..');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WORKSPACES = ['apps', 'packages'];
 const DIRECTORIES = [
   'node_modules',
@@ -89,7 +88,6 @@ const getTrackedFiles = () =>
   try
   {
     const options = { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] };
-    execFileSync('git', ['rev-parse', '--is-inside-work-tree'], options);
     return execFileSync('git', ['ls-files', '-z'], options).split('\0').filter(Boolean);
   }
   catch
@@ -97,12 +95,6 @@ const getTrackedFiles = () =>
     return null;
   }
 };
-
-/**
- * Whether a path is the script itself or one of its parent folders.
- * @param target Absolute path.
- */
-const isScriptPath = target => SCRIPT_PATH === target || SCRIPT_PATH.startsWith(target + sep);
 
 
 const targets = [];
@@ -119,7 +111,7 @@ let removed = 0;
 let skipped = 0;
 let failed = 0;
 
-for (const target of targets.filter(target => !isScriptPath(target)))
+for (const target of targets)
 {
   const path = relative(ROOT, target);
   const gitPath = path.split(sep).join('/');

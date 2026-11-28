@@ -32,6 +32,22 @@ const createTrigger = () =>
   emit('on-create', trigger);
 };
 
+const addSplitAnimation = (self: SplitText) =>
+{
+  removeTabStops();
+  // Default state:
+  gsap.set(self.chars, { opacity: 0 });
+  // When lines are present:
+  self.lines.forEach((line, i) =>
+  {
+    timeline.to(line.querySelectorAll('.char'), {
+      opacity: 1,
+      duration: 0.6,
+      stagger: 0.02,
+    }, i * 0.04);
+  });
+};
+
 
 const emit = defineEmits<{
   'on-create': [trigger: ScrollTrigger]
@@ -47,7 +63,7 @@ const root = useTemplateRef<HTMLElement>('root');
 const hidden = useTemplateRef<HTMLElement>('hidden');
 const split = useTemplateRef<HTMLElement>('split');
 let trigger: ScrollTrigger | undefined;
-let timeline: gsap.core.Timeline | undefined;
+let timeline: gsap.core.Timeline;
 
 const isControlled = computed(() => props.state !== undefined);
 const isReduced = useReducedMotion();
@@ -75,90 +91,39 @@ useGsap({
     {
       if (!split.value) return;
 
-      if (props.text)
+      const targets = (props.text ?
+        [props.isHtml ? split.value.children[0] : split.value] :
+        [...split.value.querySelectorAll('p')]
+      ).filter(target => !!target);
+      if (!targets.length)
       {
-        const target = props.isHtml ? split.value.children[0] : split.value;
-        if (!target)
-        {
-          if (import.meta.dev) console.warn('RevealTextLines: no target to split (`isHtml` without markup)');
-          return;
-        }
-        SplitText.create(target, {
-          tag: 'span',
-          type: 'chars,lines',
-          charsClass: 'char',
-          linesClass: 'line',
-          // The full text is in the visually hidden copy and this one is `aria-hidden`:
-          aria: 'none',
-          onSplit: splitter =>
-          {
-            removeTabStops();
-            // Default state:
-            gsap.set(splitter.chars, { opacity: 0 });
-            const current = gsap.timeline({
-              paused: true,
-              delay: props.delay || 0,
-              defaults: { ease: 'power1.in' },
-            });
-            timeline = current;
-            // When lines are present:
-            splitter.lines.forEach((line, i) =>
-            {
-              current.to(line.querySelectorAll('.char'), {
-                opacity: 1,
-                duration: 0.6,
-                stagger: 0.02,
-              }, i * 0.04);
-            });
-            current.timeScale(props.timeScale || 1);
-            // Set visible if initial state is true:
-            if (props.state?.value) current.progress(1);
-            // When the fonts load after the trigger was created, it needs the new timeline:
-            if (trigger) createTrigger();
-          },
-        });
+        if (import.meta.dev) console.warn(props.text ?
+          'RevealTextLines: no target to split (`isHtml` without markup)' :
+          'RevealTextLines: no <p> in the slot, so there is nothing to split');
+        return;
       }
-      else
-      {
-        const paragraphs = split.value.querySelectorAll('p');
-        if (import.meta.dev && !paragraphs.length)
-          console.warn('RevealTextLines: no <p> in the slot, so there is nothing to split');
-        paragraphs.forEach(p =>
-        {
-          SplitText.create(p, {
-            tag: 'span',
-            type: 'chars,lines',
-            charsClass: 'char',
-            linesClass: 'line',
-            aria: 'none',
-            onSplit: splitter =>
-            {
-              removeTabStops();
-              // Default state:
-              gsap.set(splitter.chars, { opacity: 0 });
-              if (!timeline) timeline = gsap.timeline({
-                paused: true,
-                delay: props.delay || 0,
-                defaults: { ease: 'power1.in' },
-              });
-              const current = timeline;
-              // When lines are present:
-              splitter.lines.forEach((line, i) =>
-              {
-                current.to(line.querySelectorAll('.char'), {
-                  opacity: 1,
-                  duration: 0.6,
-                  stagger: 0.02,
-                }, i * 0.04);
-              });
-              current.timeScale(props.timeScale || 1);
-              if (trigger) createTrigger();
-            },
-          });
-        });
-        // Set visible if initial state is true, when a paragraph was split:
-        if (timeline && props.state?.value) timeline.progress(1);
-      }
+
+      timeline = gsap.timeline({
+        paused: true,
+        delay: props.delay || 0,
+        defaults: { ease: 'power1.in' },
+      });
+      // `onSplit` runs inside `create` (no `autoSplit`), so once this is done every target
+      // is in the timeline:
+      targets.forEach(target => SplitText.create(target, {
+        tag: 'span',
+        type: 'chars,lines',
+        charsClass: 'char',
+        linesClass: 'line',
+        // The full text is in the visually hidden copy and this one is `aria-hidden`:
+        aria: 'none',
+        onSplit: addSplitAnimation,
+      }));
+      timeline.timeScale(props.timeScale || 1);
+      // Set visible if initial state is true:
+      if (props.state?.value) timeline.progress(1);
+      // When the fonts load after the trigger was created, it needs the new timeline:
+      if (trigger) createTrigger();
     });
   },
 });

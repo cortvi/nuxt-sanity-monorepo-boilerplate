@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { $fetch, setup } from '@nuxt/test-utils/e2e';
 import { defaultLocale, locales } from '@repo/sanity';
-import { snapshotFromHtml } from '../utils/head';
+import { snapshotFromHtml, sorted } from '../utils/head';
 
 
 await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)) });
@@ -20,7 +20,6 @@ const BASE_URL = (process.env.NUXT_SITE_URL ?? '').replace(/\/$/, '');
 const urlOf = (id: string) => `${BASE_URL}/${id}`;
 const shortOf = (language: string) => language.split('-')[0];
 const ogLocaleOf = (language: string) => language.replace('-', '_');
-const sorted = (values: string[]) => [...values].sort();
 
 // An hreflang for every locale, in its full and short language, and the default one:
 const alternates = sorted([

@@ -9,7 +9,12 @@ export type HeadSnapshot = {
   alternates: string[]
 };
 
-const sorted = (values: string[]) => [...values].sort();
+/**
+ * Copies a list and sorts it, so lists compare regardless of order.
+ * @param values - The list to sort.
+ * @returns A sorted copy.
+ */
+export const sorted = (values: string[]) => [...values].sort();
 
 
 /**

@@ -96,7 +96,7 @@ Uncomment and configure the `@nuxt/fonts` block: font families, weights, preload
 
 ### 6. Inline styles: `nuxt.config.ts`
 
-Review `features.inlineStyles`: the predicate decides which styles are inlined for faster first paint. Its `id` is the path of the `.vue` file that imports the stylesheet (e.g. `app/components/layout/loader.vue`), not the path of the `.scss` file: the stylesheet's own path alone never inlines it. So a component's folder and file names are what the checks match (`/layout/` covers `components/layout/` and `/layouts/` covers `layouts/`). Adjust them for your component set.
+Review `features.inlineStyles`: the predicate decides which styles are inlined for faster first paint. Its `id` is the path of the `.vue` file that imports the stylesheet (e.g. `app/components/layout/loader.vue`), not the path of the `.scss` file: the stylesheet's own path alone never inlines it. So a component's folder and file names are what the checks match. Adjust them for your component set.
 
 ### 7. GSAP plugins: `app/plugins/gsap.client.ts`
 

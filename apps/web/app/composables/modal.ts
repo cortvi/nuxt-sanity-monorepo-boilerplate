@@ -79,22 +79,18 @@ export const useModal = (options: {
 
   siteState.isModalOpen.value = true;
 
-  onMounted(() =>
+  onMounted(async () =>
   {
     // Before focus moves into the dialog:
     opener = document.activeElement;
     document.addEventListener('keydown', onKeydown);
     isolate();
     toValue(options.initialFocus)?.focus({ preventScroll: true });
-    nextTick(() =>
-    {
-      requestAnimationFrame(() =>
-      {
-        // Dismissed before the first frame:
-        if (isClosing.value) return;
-        isOpen.value = true;
-      });
-    });
+    await nextTick();
+    await skipFrame();
+    // Dismissed before the first frame:
+    if (isClosing.value) return;
+    isOpen.value = true;
   });
 
   onUnmounted(() =>

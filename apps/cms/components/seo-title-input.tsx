@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Badge, Card, Flex, Stack, Text } from '@sanity/ui';
 import { useClient, useFormValue, type ObjectInputProps } from 'sanity';
 import { useLanguageFilterStudioContext } from '@sanity/language-filter';
-import { apiVersion, formatTitle, locales, siteName, type LocaleCode } from '@repo/sanity';
-import { isLocaleItem, type LocaleItem } from '../utils/validation';
+import { apiVersion, formatTitle, locales, siteName } from '@repo/sanity';
+import { pickLocaleValue, type LocaleItem } from '../utils/validation';
 
 
 type LocalizedString = LocaleItem<string>[];
@@ -12,14 +12,6 @@ type SeoTitle = {
   text?: LocalizedString
   ignoreFormat?: boolean
   format?: LocalizedString
-};
-
-const pickLocale = (items: unknown, locale: LocaleCode) =>
-{
-  if (!Array.isArray(items)) return;
-
-  const item: unknown = items.find(row => isLocaleItem(row) && row.language === locale);
-  if (isLocaleItem(item) && typeof item.value === 'string') return item.value;
 };
 
 /** Settings' SEO title, kept in sync with its draft */
@@ -69,9 +61,10 @@ export const SeoTitleInput = (props: ObjectInputProps<SeoTitle>) =>
           </Text>
           {visibleLocales.map(({ id }) =>
           {
-            let title = pickLocale(value?.text, id);
+            let title = pickLocaleValue(value?.text, id);
             if (!title && !isDefault)
-              title = pickLocale(documentTitle, id) || pickLocale(defaults?.text, id);
+              title = pickLocaleValue(documentTitle, id) ||
+                pickLocaleValue(defaults?.text, id);
             return (
               <Flex key={id} align='center' gap={2}>
                 <Badge fontSize={0}>
@@ -80,7 +73,10 @@ export const SeoTitleInput = (props: ObjectInputProps<SeoTitle>) =>
                 <Text size={1} muted={!title}>
                   {title ?
                     formatTitle(title, {
-                      format: pickLocale(isDefault ? value?.format : defaults?.format, id),
+                      format: pickLocaleValue(
+                        isDefault ? value?.format : defaults?.format,
+                        id
+                      ),
                       ignoreFormat: value?.ignoreFormat ?? defaults?.ignoreFormat,
                     }) :
                     siteName}

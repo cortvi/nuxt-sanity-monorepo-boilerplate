@@ -1,17 +1,14 @@
 import { getDraftId, getPublishedId, type SlugIsUniqueValidator, type SlugSourceFn } from 'sanity';
 import { apiVersion } from '@repo/sanity';
-import { isLocaleItem } from './validation';
+import { isLocaleItem, pickLocaleValue } from './validation';
 
 
 /** Source of a localized slug: the title in the language of the slug's own array item */
 export const localizedSlugSource: SlugSourceFn = ({ title }, { parent }) =>
 {
-  if (!isLocaleItem(parent) || !Array.isArray(title)) return '';
+  if (!isLocaleItem(parent)) return '';
 
-  const item: unknown = title.find(row =>
-    isLocaleItem(row) && row.language === parent.language
-  );
-  return isLocaleItem(item) && typeof item.value === 'string' ? item.value : '';
+  return pickLocaleValue(title, parent.language) ?? '';
 };
 
 /**

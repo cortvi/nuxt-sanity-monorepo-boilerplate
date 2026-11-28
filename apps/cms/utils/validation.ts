@@ -11,6 +11,19 @@ export const isLocaleItem = (value: unknown): value is LocaleItem<unknown> =>
   '_key' in value &&
   typeof value._key === 'string';
 
+/**
+ * Reads the string `value` of the row of an internationalized array that has the language.
+ * @param items - The array to search, of any shape.
+ * @param language - The language of the row.
+ * @returns The value, or `undefined` when there is no such row or its value isn't a string.
+ */
+export const pickLocaleValue = (items: unknown, language?: string | null) =>
+{
+  if (!Array.isArray(items)) return;
+  const item: unknown = items.find(row => isLocaleItem(row) && row.language === language);
+  if (isLocaleItem(item) && typeof item.value === 'string') return item.value;
+};
+
 /** Validates each locale of a localized field, flagging the input of every failing locale */
 export const localeValidation = <R extends RuleDef<R>, T>(
   rule: R,
