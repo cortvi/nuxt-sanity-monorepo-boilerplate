@@ -13,7 +13,7 @@ export default defineConfig({
   test: {
     projects: [
       {
-        // Pure logic: runs in Node, without Nuxt, Sanity or the network.
+        // Pure logic, so it runs in Node, without Nuxt, Sanity or the network:
         test: {
           name: 'unit',
           include: ['tests/nuxt/**/*.test.ts'],

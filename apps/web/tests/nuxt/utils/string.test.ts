@@ -1,6 +1,7 @@
 /**
- * Why: `toHTML` turns CMS plain text into the markup `v-html` renders and
- * `isExternalUrl` picks the link component, so both hold logic that breaks silently.
+ * Why: `toHTML` turns CMS plain text into the markup `v-html` renders (escaping first,
+ * formatting link text but never link URLs) and `isExternalUrl` picks the link component,
+ * so both hold logic that breaks silently.
  *
  * Left out on purpose: `capitalize`, which is a one-liner over string methods.
  */
@@ -29,6 +30,12 @@ describe('toHTML', () =>
   it('formats the text of a link', () =>
   {
     expect(toHTML('[**read** more](/more)')).toBe('<a href="/more"><strong>read</strong> more</a>');
+  });
+
+  it('never formats the URL of a link', () =>
+  {
+    expect(toHTML('[a](/x*y*)')).toBe('<a href="/x*y*">a</a>');
+    expect(toHTML('[a](/x**y**) and *b* [c](/z*)')).toBe('<a href="/x**y**">a</a> and <em>b</em> <a href="/z*">c</a>');
   });
 
   it('leaves plain text untouched', () =>

@@ -4,6 +4,16 @@ import { SplitText } from 'gsap/SplitText';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 
+/**
+ * Reveals text line by line, character by character. The content (`text` or the slot) is
+ * rendered twice, a visually hidden copy for assistive technology and the copy that is
+ * split and animated (`useSplitCopy` explains how they work together), so a slot must
+ * hold plain markup (text, inline elements, links), not stateful components.
+ * Known gap: a link's underline breaks into a piece per character, so don't rely on
+ * `text-decoration` to mark links here.
+ */
+
+
 const createTrigger = () =>
 {
   if (trigger) trigger.kill();
@@ -11,7 +21,7 @@ const createTrigger = () =>
     trigger: root.value,
     start: 'top bottom+=100',
     animation: timeline,
-    ...ONCE_UNLESS_DEV,
+    ...ONCE_UNLESS_REPLAYING,
   });
   emit('on-create', trigger);
 };
@@ -28,12 +38,15 @@ const props = defineProps<{
   state?: { value: boolean }
 }>();
 const root = useTemplateRef<HTMLElement>('root');
+const hidden = useTemplateRef<HTMLElement>('hidden');
 const split = useTemplateRef<HTMLElement>('split');
 let trigger: ScrollTrigger | undefined;
-let timeline: gsap.core.Timeline;
+let timeline: gsap.core.Timeline | undefined;
 
 const isControlled = computed(() => props.state !== undefined);
 const isReduced = useReducedMotion();
+// Before `useGsap`, so the split copy is already stamped when it is split:
+const { removeTabStops } = useSplitCopy({ hidden, split });
 
 
 useGsap({
@@ -66,25 +79,27 @@ useGsap({
           aria: 'none',
           onSplit: splitter =>
           {
+            removeTabStops();
             // Default state:
             gsap.set(splitter.chars, { opacity: 0 });
-            timeline = gsap.timeline({
+            const current = gsap.timeline({
               paused: true,
               delay: props.delay || 0,
               defaults: { ease: 'power1.in' },
             });
+            timeline = current;
             // When lines are present:
             splitter.lines.forEach((line, i) =>
             {
-              timeline.to(line.querySelectorAll('.char'), {
+              current.to(line.querySelectorAll('.char'), {
                 opacity: 1,
                 duration: 0.6,
                 stagger: 0.02,
               }, i * 0.04);
             });
-            timeline.timeScale(props.timeScale || 1);
+            current.timeScale(props.timeScale || 1);
             // Set visible if initial state is true:
-            if (props.state?.value) timeline.progress(1);
+            if (props.state?.value) current.progress(1);
             // When the fonts load after the trigger was created, it needs the new timeline:
             if (trigger) createTrigger();
           },
@@ -103,6 +118,7 @@ useGsap({
             aria: 'none',
             onSplit: splitter =>
             {
+              removeTabStops();
               // Default state:
               gsap.set(splitter.chars, { opacity: 0 });
               if (!timeline) timeline = gsap.timeline({
@@ -110,27 +126,28 @@ useGsap({
                 delay: props.delay || 0,
                 defaults: { ease: 'power1.in' },
               });
+              const current = timeline;
               // When lines are present:
               splitter.lines.forEach((line, i) =>
               {
-                timeline.to(line.querySelectorAll('.char'), {
+                current.to(line.querySelectorAll('.char'), {
                   opacity: 1,
                   duration: 0.6,
                   stagger: 0.02,
                 }, i * 0.04);
               });
-              timeline.timeScale(props.timeScale || 1);
+              current.timeScale(props.timeScale || 1);
               if (trigger) createTrigger();
             },
           });
         });
-        // Set visible if initial state is true:
-        if (props.state?.value) timeline.progress(1);
+        // Set visible if initial state is true, when a paragraph was split:
+        if (timeline && props.state?.value) timeline.progress(1);
       }
     });
   },
 });
-// Before the fonts load there is no timeline yet: the split applies the initial state.
+// Before the fonts load there is no timeline yet, and the split applies the initial state:
 watch([() => isControlled.value, () => props.state?.value], () =>
 {
   if (!isControlled.value || !timeline) return;
@@ -142,14 +159,14 @@ watch([() => isControlled.value, () => props.state?.value], () =>
 
 <template>
 <span class="c-reveal-text-lines" :class="{ 'is-html': isHtml }" ref="root">
-  <span class="visually-hidden">
+  <span class="visually-hidden" ref="hidden">
     <slot v-if="$slots.default" />
     <template v-else-if="text">
       <span class="html" v-html="toHTML(text)" v-if="isHtml" />
       <template v-else>{{ text }}</template>
     </template>
   </span>
-  <span class="split" ref="split" aria-hidden="true" inert>
+  <span class="split" ref="split" aria-hidden="true">
     <slot v-if="$slots.default" />
     <template v-else-if="text">
       <span class="html" v-html="toHTML(text)" v-if="isHtml" />
@@ -171,5 +188,7 @@ watch([() => isControlled.value, () => props.state?.value], () =>
   .split>.html, .line { display: block; }
   // Default state, the same as the `set` in `onMount`:
   .char { opacity: 0; }
+  // Where the keyboard is, in the hidden copy:
+  .split .is-focus-visible { @include fx.focus-ring; }
 }
 </style>

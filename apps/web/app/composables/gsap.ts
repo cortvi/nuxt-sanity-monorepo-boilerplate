@@ -14,7 +14,7 @@ import { gsap } from 'gsap';
  * @param options.onReady - Called on the first reveal (`isRevealed`), and again
  * whenever `scope` or `sources` change, also if they changed while hidden.
  * @param options.sources - Extra sources that re-create the contexts when they change.
- * @param options.recreateOnReveal - Whether every reveal (`isRevealed` turning true,
+ * @param options.isRecreatedOnReveal - Whether every reveal (`isRevealed` turning true,
  * e.g. on each page transition) reverts and re-creates the `onReady` context.
  * Defaults to `false`: the context is kept, so persistent components (the logo) don't
  * lose a finished animation.
@@ -37,7 +37,7 @@ export const useGsap = (options: {
    * Re-create the onReady context on every reveal, not only when scope or sources change.
    * @default false
    */
-  recreateOnReveal?: boolean
+  isRecreatedOnReveal?: boolean
 }) =>
 {
   // Separate contexts, so reverting one callback doesn't undo the other's state:
@@ -109,7 +109,7 @@ export const useGsap = (options: {
       if (!options.scope.value || !isRevealed.value) return;
 
       // A reveal alone keeps the existing context, unless asked to re-create it:
-      if (readyCtx && !isReadyStale && !options.recreateOnReveal) return;
+      if (readyCtx && !isReadyStale && !options.isRecreatedOnReveal) return;
 
       isReadyStale = false;
       readyCtx = createContext(readyCtx, options.onReady!, options.scope.value);

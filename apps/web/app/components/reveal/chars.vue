@@ -28,7 +28,7 @@ useGsap({
       trigger: root.value,
       start: 'top bottom+=100',
       animation: timeline,
-      ...ONCE_UNLESS_DEV,
+      ...ONCE_UNLESS_REPLAYING,
     });
     emit('on-create', trigger);
   },

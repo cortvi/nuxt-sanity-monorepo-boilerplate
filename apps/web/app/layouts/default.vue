@@ -79,8 +79,8 @@ watch(siteState.isRevealed, isRevealed =>
     {
       min-height: 100vh;
       html:not(.is-touch) & { overflow: hidden; }
-      // Only script focuses it, after a navigation: a ring around the whole page is noise
-      &:focus-visible { outline: none; }
+      // Script focuses it after a navigation. The ring is inset, so it stays in the viewport:
+      &:focus-visible { @include fx.focus-ring(-2px); }
     }
   }
 }

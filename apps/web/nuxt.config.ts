@@ -15,7 +15,7 @@ if (!import.meta.env.NUXT_SANITY_PROJECT_ID) {
 }
 
 
-const replayAnimations = import.meta.env.REPLAY_ANIMATIONS === 'true';
+const isReplayingAnimations = import.meta.env.REPLAY_ANIMATIONS === 'true';
 
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -131,7 +131,7 @@ export default defineNuxtConfig({
   },
   vite: {
     define: {
-      __REPLAY_ANIMATIONS__: JSON.stringify(replayAnimations),
+      __REPLAY_ANIMATIONS__: JSON.stringify(isReplayingAnimations),
     },
     css: {
       preprocessorOptions: {

@@ -24,7 +24,7 @@
   }
   &:has(img[src=""])
   {
-    background-color: var(--color-black);
+    background-color: var(--color-black, #000000);
     img { display: none; }
   }
   mux-player {

@@ -29,7 +29,7 @@ useGsap({
     trigger = ScrollTrigger.create({
       trigger: root.value,
       start: 'top bottom+=100',
-      ...ONCE_UNLESS_DEV,
+      ...ONCE_UNLESS_REPLAYING,
       onLeaveBack: getIfReplaying(() => isOn.value = false),
       onEnter: () => isOn.value = true,
     });

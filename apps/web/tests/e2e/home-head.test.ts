@@ -38,7 +38,8 @@ describe('SSR head of the home page', () =>
   {
     it('has the locale tags, once each', async () =>
     {
-      const { ogLocaleAlternate, ...head } = snapshotFromHtml(await $fetch<string>(`/${id}`));
+      const head = snapshotFromHtml(await $fetch<string>(`/${id}`));
+      const others = locales.filter(locale => locale.id !== id);
 
       expect(head).toEqual({
         lang: language,
@@ -46,18 +47,9 @@ describe('SSR head of the home page', () =>
         canonical: [urlOf(id)],
         ogUrl: [urlOf(id)],
         ogLocale: [ogLocaleOf(language)],
+        ogLocaleAlternate: sorted(others.map(({ language }) => ogLocaleOf(language))),
         alternates,
       });
-
-      // i18n 10.4.0 strict SEO also lists the bare language of every hreflang
-      // (e.g. "es"), which is not a valid Open Graph locale:
-      /* TODO: Remove this tolerance and expect the regional values alone */
-      const others = locales.filter(locale => locale.id !== id);
-      const shorts = locales.map(({ language }) => shortOf(language));
-      const regional = ogLocaleAlternate.filter(value => value.includes('_'));
-      const bare = ogLocaleAlternate.filter(value => !value.includes('_'));
-      expect(regional).toEqual(sorted(others.map(({ language }) => ogLocaleOf(language))));
-      expect(bare.every(value => shorts.includes(value))).toBe(true);
     });
   });
 

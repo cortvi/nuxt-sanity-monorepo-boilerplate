@@ -10,7 +10,7 @@ const IS_REPLAYING = import.meta.dev || __REPLAY_ANIMATIONS__;
  * scrolling back above the start before that: wrap the callbacks that hide a reveal again
  * in `getIfReplaying`.
  */
-export const ONCE_UNLESS_DEV = {
+export const ONCE_UNLESS_REPLAYING = {
   toggleActions: IS_REPLAYING ?
     'play none none reset' :
     'play none none none',
