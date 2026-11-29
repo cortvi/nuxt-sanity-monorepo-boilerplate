@@ -16,6 +16,15 @@ let timeline: gsap.core.Timeline;
 
 const isControlled = computed(() => props.state !== undefined);
 const isReduced = useReducedMotion();
+// Shared by the trigger (`onReady`) and the timeline (`onMount`):
+const ANIM_PROPS = {
+  start: 'top bottom+=100',
+  delay: 0,
+  ease: 'power1.inOut',
+  duration: 0.6,
+  stagger: 0.02,
+  lineOffset: 0.05,
+};
 
 
 useGsap({
@@ -26,7 +35,7 @@ useGsap({
     if (isControlled.value || isReduced.value) return;
     const trigger = ScrollTrigger.create({
       trigger: root.value,
-      start: 'top bottom+=100',
+      start: ANIM_PROPS.start,
       animation: timeline,
       ...ONCE_UNLESS_REPLAYING,
     });
@@ -42,8 +51,8 @@ useGsap({
     gsap.set('.char', { opacity: 0 });
     timeline = gsap.timeline({
       paused: true,
-      delay: props.delay || 0,
-      defaults: { ease: 'power1.inOut' },
+      delay: props.delay || ANIM_PROPS.delay,
+      defaults: { ease: ANIM_PROPS.ease },
     });
     const lines = root.value!.querySelectorAll('.line');
     // When lines are present:
@@ -51,17 +60,17 @@ useGsap({
     {
       timeline.to(line.querySelectorAll('.char'), {
         opacity: 1,
-        duration: 0.6,
-        stagger: 0.02,
-      }, i * 0.05);
+        duration: ANIM_PROPS.duration,
+        stagger: ANIM_PROPS.stagger,
+      }, i * ANIM_PROPS.lineOffset);
     });
     // When only chars are present:
     else
     {
       timeline.to('.char', {
         opacity: 1,
-        duration: 0.6,
-        stagger: 0.02,
+        duration: ANIM_PROPS.duration,
+        stagger: ANIM_PROPS.stagger,
       });
     }
     timeline.timeScale(props.timeScale || 1);

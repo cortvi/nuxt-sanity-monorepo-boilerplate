@@ -22,7 +22,7 @@ const createTrigger = () =>
   if (trigger) trigger.kill();
   trigger = ScrollTrigger.create({
     trigger: root.value,
-    start: 'top bottom+=100',
+    start: ANIM_PROPS.start,
     animation: timeline,
     ...ONCE_UNLESS_REPLAYING,
   });
@@ -33,19 +33,21 @@ const addSplitAnimation = (self: SplitText) =>
 {
   removeTabStops();
   const targets = isWords.value ? self.words : self.lines;
-  // Same as the default state in CSS. `y` is set too, because GSAP reads the CSS
-  // `translate` as pixels in `y` and would add it to `yPercent`:
-  gsap.set(targets, { yPercent: 110, y: 0 });
+  // Same as the default state in CSS (`translate` in `text-mask.scss`, which must match
+  // `ANIM_PROPS.hiddenYPercent`). `y` is set too, because GSAP reads the CSS `translate`
+  // as pixels in `y` and would add it to `yPercent`:
+  gsap.set(targets, { yPercent: ANIM_PROPS.hiddenYPercent, y: 0 });
 
   timeline = gsap.timeline({
     paused: true,
-    delay: props.delay || 0,
-    defaults: { ease: 'power3.out' },
+    delay: props.delay || ANIM_PROPS.delay,
+    defaults: { ease: ANIM_PROPS.ease },
   });
+  const { duration, stagger } = isWords.value ? ANIM_PROPS.words : ANIM_PROPS.lines;
   timeline.to(targets, {
     yPercent: 0,
-    duration: isWords.value ? 0.75 : 0.9,
-    stagger: isWords.value ? 0.05 : 0.12,
+    duration,
+    stagger,
   });
   timeline.timeScale(props.timeScale || 1);
   // Set visible if initial state is true:
@@ -77,6 +79,16 @@ const isReduced = useReducedMotion();
 const isWords = computed(() => props.by === 'words');
 // Before `useGsap`, so the split copy is already stamped when it is split:
 const { removeTabStops } = useSplitCopy({ hidden, split });
+// Shared by the trigger and the timeline `addSplitAnimation` builds:
+const ANIM_PROPS = {
+  start: 'top bottom+=100',
+  delay: 0,
+  ease: 'power3.out',
+  // The default state, the same as `translate` in `text-mask.scss`:
+  hiddenYPercent: 110,
+  words: { duration: 0.75, stagger: 0.05 },
+  lines: { duration: 0.9, stagger: 0.12 },
+};
 
 
 useGsap({

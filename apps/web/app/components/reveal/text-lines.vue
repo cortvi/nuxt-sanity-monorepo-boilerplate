@@ -25,7 +25,7 @@ const createTrigger = () =>
   if (trigger) trigger.kill();
   trigger = ScrollTrigger.create({
     trigger: root.value,
-    start: 'top bottom+=100',
+    start: ANIM_PROPS.start,
     animation: timeline,
     ...ONCE_UNLESS_REPLAYING,
   });
@@ -42,9 +42,9 @@ const addSplitAnimation = (self: SplitText) =>
   {
     timeline.to(line.querySelectorAll('.char'), {
       opacity: 1,
-      duration: 0.6,
-      stagger: 0.02,
-    }, i * 0.04);
+      duration: ANIM_PROPS.duration,
+      stagger: ANIM_PROPS.stagger,
+    }, i * ANIM_PROPS.lineOffset);
   });
 };
 
@@ -69,6 +69,15 @@ const isControlled = computed(() => props.state !== undefined);
 const isReduced = useReducedMotion();
 // Before `useGsap`, so the split copy is already stamped when it is split:
 const { removeTabStops } = useSplitCopy({ hidden, split });
+// Shared by the trigger, the timeline and the tweens `addSplitAnimation` adds:
+const ANIM_PROPS = {
+  start: 'top bottom+=100',
+  delay: 0,
+  ease: 'power1.in',
+  duration: 0.6,
+  stagger: 0.02,
+  lineOffset: 0.04,
+};
 
 
 useGsap({
@@ -105,8 +114,8 @@ useGsap({
 
       timeline = gsap.timeline({
         paused: true,
-        delay: props.delay || 0,
-        defaults: { ease: 'power1.in' },
+        delay: props.delay || ANIM_PROPS.delay,
+        defaults: { ease: ANIM_PROPS.ease },
       });
       // `onSplit` runs inside `create` (no `autoSplit`), so once this is done every target
       // is in the timeline:

@@ -27,9 +27,12 @@ useGsap({
       return;
     }
     if (trigger) trigger.kill();
+    const ANIM_PROPS = {
+      start: 'top bottom+=100',
+    };
     trigger = ScrollTrigger.create({
       trigger: root.value,
-      start: 'top bottom+=100',
+      start: ANIM_PROPS.start,
       ...ONCE_UNLESS_REPLAYING,
       onLeaveBack: getIfReplaying(() => isOn.value = false),
       onEnter: () => isOn.value = true,

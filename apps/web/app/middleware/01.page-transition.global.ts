@@ -1,10 +1,3 @@
-/* TODO: Configure the page transition duration: wait until the screen is fully hidden */
-/* TODO: Configure the page transition duration: wait until the screen is fully visible */
-// Both last as long as the loader's fade (see `layout/loader.vue`) plus some rest:
-const LOADER_COVER_DELAY = 250; // ms
-const LOADER_UNCOVER_DELAY = 450; // ms
-
-
 export default defineNuxtRouteMiddleware(async (to, from) =>
 {
   if (!import.meta.client) return;
@@ -15,12 +8,22 @@ export default defineNuxtRouteMiddleware(async (to, from) =>
   const nuxtApp = useNuxtApp();
   const siteState = useSiteState();
 
+  /* TODO: Configure the page transition duration: wait until the screen is fully hidden */
+  /* TODO: Configure the page transition duration: wait until the screen is fully visible */
+  // Waits that match the loader's fade after the first load (`ANIM_PROPS.revealedDuration`
+  // in `layout/loader.vue`, 0.25s): `coverDelay` is that fade and `uncoverDelay` is that
+  // fade plus 200 ms of rest:
+  const ANIM_PROPS = {
+    coverDelay: 250, // ms
+    uncoverDelay: 450, // ms
+  };
+
   const finishNavigation = () =>
   {
     if (!siteState.isNavigating.value) return;
     siteState.isNavigating.value = false;
 
-    useTimeout('site-page-transition', LOADER_UNCOVER_DELAY, () =>
+    useTimeout('site-page-transition', ANIM_PROPS.uncoverDelay, () =>
     {
       if (!smoother.content().isConnected)
       {
@@ -77,7 +80,7 @@ export default defineNuxtRouteMiddleware(async (to, from) =>
     siteState.isNavigating.value = true;
 
     // Reset page scroll when loader is hiding site:
-    await skipTime(LOADER_COVER_DELAY);
+    await skipTime(ANIM_PROPS.coverDelay);
     smoother.scrollTop(0);
   }
 });

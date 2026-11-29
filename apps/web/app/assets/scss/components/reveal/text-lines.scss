@@ -6,7 +6,7 @@
     >.split { display: block; }
   }
   .split>.html, .line { display: block; }
-  // Default state, the same as the `set` in `onMount`:
+  // Default state, the same as the `set` in `addSplitAnimation`:
   .char { opacity: 0; }
   // Where the keyboard is, in the hidden copy:
   .split .is-focus-visible { @include fx.focus-ring; }

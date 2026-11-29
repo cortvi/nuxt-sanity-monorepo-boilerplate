@@ -6,7 +6,15 @@ const app = useNuxtApp();
 const siteState = useSiteState();
 const isLoading = ref(true);
 const isVisible = ref(true);
-const duration = ref('0.5s');
+// The fade lasts `duration` until the site is revealed, then
+// `revealedDuration` (the page transition middleware waits for the same time). The
+// `0.5s` is also the fallback of `--duration` in `loader.scss`:
+const ANIM_PROPS = {
+  duration: '0.5s',
+  revealedDuration: '0.25s',
+  revealDelay: 700, // ms
+};
+const duration = ref(ANIM_PROPS.duration);
 
 
 // When the site is navigating to a new page:
@@ -27,10 +35,10 @@ watch(isLoading, () =>
     isVisible.value = false;
   });
   // Enable reveal when the loader is hidden:
-  useTimeout('loader-reveal', 700, () =>
+  useTimeout('loader-reveal', ANIM_PROPS.revealDelay, () =>
   {
     siteState.isRevealed.value = true;
-    duration.value = '0.25s';
+    duration.value = ANIM_PROPS.revealedDuration;
   });
 });
 

@@ -3,6 +3,7 @@
   @include fx.cover-parent(fixed);
   background-color: var(--html-bg);
   z-index: 99;
+  // The fallback is the same as `ANIM_PROPS.duration` in `loader.vue`:
   transition: opacity var(--duration, 0.5s) ease-in;
   overflow: hidden;
   &:not(.is-visible)
