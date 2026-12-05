@@ -3,7 +3,14 @@ import { apiVersion } from '@repo/sanity';
 import { isLocaleItem, pickLocaleValue } from './validation';
 
 
-/** Source of a localized slug: the title in the language of the slug's own array item */
+/**
+ * Source of a localized slug: the title in the language of the slug's own array item.
+ * @param document - The document being edited.
+ * @param document.title - The localized title.
+ * @param context - The slug source context.
+ * @param context.parent - The array item that holds the slug.
+ * @returns The title in the language of the slug, or an empty string.
+ */
 export const localizedSlugSource: SlugSourceFn = ({ title }, { parent }) =>
 {
   if (!isLocaleItem(parent)) return '';
@@ -14,6 +21,13 @@ export const localizedSlugSource: SlugSourceFn = ({ title }, { parent }) =>
 /**
  * Checks the slug is not used by another document in the same language, as the default check
  * ignores arrays. Drafts and versions of the document itself are skipped.
+ * @param slug - The slug to check.
+ * @param context - The validation context.
+ * @param context.document - The document being edited.
+ * @param context.parent - The array item that holds the slug.
+ * @param context.path - The path of the slug field in the document.
+ * @param context.getClient - Returns a Sanity client.
+ * @returns `true` when no other document uses the slug in that language.
  */
 export const isUniqueLocalizedSlug: SlugIsUniqueValidator = (
   slug,

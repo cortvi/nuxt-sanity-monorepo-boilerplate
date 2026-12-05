@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import '~/assets/scss/app/index.scss';
-import { SETTINGS_QUERY } from '~/queries/settings';
 import type { SETTINGS_QUERY_RESULT } from '@repo/sanity';
+import { SETTINGS_QUERY } from '~/queries/settings';
 
 
 const { locale } = useI18n();

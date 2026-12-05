@@ -13,12 +13,14 @@ const ANIM_PROPS = {
   duration: '0.5s',
   revealedDuration: '0.25s',
   revealDelay: 700, // ms
+  refreshDelay: 200, // ms
 };
 const duration = ref(ANIM_PROPS.duration);
 
 
 // When the site is navigating to a new page:
-watch(siteState.isNavigating, value => {
+watch(siteState.isNavigating, value =>
+{
   isVisible.value = value;
 });
 
@@ -27,7 +29,7 @@ watch(isLoading, () =>
 {
   if (isLoading.value) return;
   // Hide loader and unlock scroll after refreshing GSAP:
-  useRefreshTriggers(200, async () =>
+  useRefreshTriggers(ANIM_PROPS.refreshDelay, async () =>
   {
     siteState.isLoading.value = false;
     await nextTick();

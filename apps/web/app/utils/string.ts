@@ -1,8 +1,20 @@
-export function capitalize(string: string) {
+/**
+ * Uppercases the first character of a string.
+ * @param string - The text to capitalize.
+ * @returns The text with its first character in uppercase.
+ */
+export const capitalize = (string: string) =>
+{
   return string.charAt(0).toUpperCase() + string.slice(1);
-}
+};
 
-export const startCase = (str: string): string => {
+/**
+ * Turns `snake_case` and `camelCase` text into words with each one capitalized.
+ * @param str - The text to convert.
+ * @returns The title-cased words, or an empty string when `str` is empty.
+ */
+export const startCase = (str: string): string =>
+{
   if (!str) return '';
   return str
     .replace(/_/g, ' ')
@@ -21,7 +33,7 @@ const HTML_ESCAPES: Record<string, string> = {
 };
 
 // A private-use character, which stands in for a link URL while `toHTML` formats the text:
-const URL_MARK = String.fromCodePoint(0xE000);
+const URL_MARK = '\uE000';
 const URL_MARK_PATTERN = new RegExp(`${URL_MARK}(\\d+)${URL_MARK}`, 'g');
 
 /**
@@ -34,6 +46,8 @@ const URL_MARK_PATTERN = new RegExp(`${URL_MARK}(\\d+)${URL_MARK}`, 'g');
  *
  * Links are not filtered by protocol: a `javascript:` URL would stay a link.
  * Only pass text from trusted editors.
+ * @param string - The CMS plain text.
+ * @returns The HTML to render.
  */
 export const toHTML = (string: string) =>
 {
@@ -58,13 +72,24 @@ export const toHTML = (string: string) =>
     .replace(URL_MARK_PATTERN, (_, index: string) => urls[Number(index)] ?? '');
 };
 
-export const makeKey = (...parts: (string | number | undefined)[]) => {
+/**
+ * Joins the parts that have a value into a lowercase, hyphenated key.
+ * @param parts - The parts of the key. Empty ones (`undefined`, `''`, `0`) are left out.
+ * @returns The key.
+ */
+export const makeKey = (...parts: (string | number | undefined)[]) =>
+{
   return parts
     .filter(part => part)
     .join('-')
     .toLowerCase();
 };
 
+/**
+ * Whether a URL leaves the site: a `http(s)`, `mailto` or `tel` link.
+ * @param url - The URL to check.
+ * @returns `true` when the URL is external.
+ */
 export const isExternalUrl = (url: string) =>
 {
   const value = url.trim();

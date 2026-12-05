@@ -4,6 +4,7 @@
  * Closing returns focus to `trigger` when it was inside `panel`, as hiding the panel
  * would drop it.
  * @param isOpen - Whether it is open. Set to `false` when dismissed.
+ * @param options - The elements and callbacks it works with.
  * @param options.panel - The popover or menu itself.
  * @param options.trigger - The element that opens it. A press on it is not outside, so
  * its own click can toggle.
@@ -25,7 +26,9 @@ export const useDismissable = (
   const dismiss = () =>
   {
     if (options.panel.value?.contains(document.activeElement))
+    {
       options.trigger.value?.focus({ preventScroll: true });
+    }
     isOpen.value = false;
     options.onDismiss?.();
   };
@@ -57,7 +60,9 @@ export const useDismissable = (
     if (!open) return;
     document.addEventListener('keydown', onKeydown);
     if (options.canDismissOutside ?? true)
+    {
       document.addEventListener('pointerdown', onPointerDown);
+    }
   }, { immediate: true });
 
   onUnmounted(() =>

@@ -14,7 +14,11 @@ type SeoTitle = {
   format?: LocalizedString
 };
 
-/** Settings' SEO title, kept in sync with its draft */
+/**
+ * Settings' SEO title, kept in sync with its draft.
+ * @param enabled - Whether to fetch it; the hook does nothing otherwise.
+ * @returns The title, or `null` until it is fetched.
+ */
 const useDefaultSeoTitle = (enabled: boolean) =>
 {
   const client = useClient({ apiVersion });
@@ -37,7 +41,11 @@ const useDefaultSeoTitle = (enabled: boolean) =>
   return title;
 };
 
-/** Renders the SEO title fields followed by a preview of the final title per locale */
+/**
+ * Renders the SEO title fields followed by a preview of the final title per locale.
+ * @param props - The props of the Studio's object input.
+ * @returns The input and the preview.
+ */
 export const SeoTitleInput = (props: ObjectInputProps<SeoTitle>) =>
 {
   const { value } = props;
@@ -63,8 +71,10 @@ export const SeoTitleInput = (props: ObjectInputProps<SeoTitle>) =>
           {
             let title = pickLocaleValue(value?.text, id);
             if (!title && !isDefault)
+            {
               title = pickLocaleValue(documentTitle, id) ||
                 pickLocaleValue(defaults?.text, id);
+            }
             return (
               <Flex key={id} align='center' gap={2}>
                 <Badge fontSize={0}>

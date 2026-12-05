@@ -29,13 +29,22 @@ describe('formatTitle', () =>
   it('returns the title as it is when the format is ignored', () =>
   {
     expect(formatTitle('About', { ignoreFormat: true })).toBe('About');
-    expect(formatTitle('About', { format: '{{title}} | Shop', ignoreFormat: true })).toBe('About');
+    expect(formatTitle('About', {
+      format: '{{title}} | Shop',
+      ignoreFormat: true,
+    })).toBe('About');
   });
 
   it('applies the format when ignoring it is off or unset', () =>
   {
-    expect(formatTitle('About', { format: '{{title}} | Shop', ignoreFormat: false })).toBe('About | Shop');
-    expect(formatTitle('About', { format: '{{title}} | Shop', ignoreFormat: null })).toBe('About | Shop');
+    expect(formatTitle('About', {
+      format: '{{title}} | Shop',
+      ignoreFormat: false,
+    })).toBe('About | Shop');
+    expect(formatTitle('About', {
+      format: '{{title}} | Shop',
+      ignoreFormat: null,
+    })).toBe('About | Shop');
   });
 
   it('keeps `$` sequences of the title as typed', () =>

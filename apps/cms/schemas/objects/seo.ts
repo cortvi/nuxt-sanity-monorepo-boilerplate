@@ -5,7 +5,16 @@ import { SeoTitleInput } from '../../components/seo-title-input';
 import { localeValidation } from '../../utils/validation';
 
 
-/** Builds the page SEO object, or the site-wide default one when `isDefault` */
+// The SEO description length above which the Studio warns:
+const DESCRIPTION_MAX_LENGTH = 160;
+
+/**
+ * Builds the page SEO object, or the site-wide default one when `isDefault`.
+ * @param name - The type name.
+ * @param title - The type title shown in the Studio.
+ * @param isDefault - Whether it is the site-wide default, which also sets the title format.
+ * @returns The object type definition.
+ */
 const defineSeo = (name: string, title: string, isDefault: boolean) => defineType({
   type: 'object',
   name,
@@ -49,8 +58,8 @@ const defineSeo = (name: string, title: string, isDefault: boolean) => defineTyp
       name: 'description',
       validation: rule => localeValidation(
         rule,
-        (text?: string) => (text?.length ?? 0) <= 160,
-        'Keep it under 160 characters',
+        (text?: string) => (text?.length ?? 0) <= DESCRIPTION_MAX_LENGTH,
+        `Keep it under ${DESCRIPTION_MAX_LENGTH} characters`,
         'warning'
       ),
     }),

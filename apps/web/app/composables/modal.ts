@@ -6,6 +6,7 @@
  * While it is mounted the rest of the page is inert, so Tab stays inside the dialog.
  * Focus moves into the dialog on mount and, once it unmounts, returns to the element
  * that had it before.
+ * @param options - The dialog's elements and callbacks.
  * @param options.root - The dialog, teleported into `#teleports`: it is the one element
  * that stays interactive.
  * @param options.target - The element whose own transitions mark the end of the exit,

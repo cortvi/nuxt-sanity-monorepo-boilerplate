@@ -4,8 +4,12 @@ import { InfoOutlineIcon } from '@sanity/icons/InfoOutline';
 import type { BooleanInputProps } from 'sanity';
 
 
-/** Compact take on the default boolean input:
- * tighter padding and the description in a tooltip */
+/**
+ * Compact take on the default boolean input:
+ * tighter padding and the description in a tooltip.
+ * @param props - The props of the Studio's boolean input.
+ * @returns The checkbox or switch, with its label and description tooltip.
+ */
 export const BooleanInput = (props: BooleanInputProps) =>
 {
   const { id, value, schemaType, readOnly, elementProps, validation } = props;

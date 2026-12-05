@@ -15,6 +15,11 @@ const singleton = (
     .icon(icon)
     .child(S.document().schemaType(type).documentId(type).title(title));
 
+/**
+ * The Studio sidebar: the singletons first, then every other document type.
+ * @param S - The structure builder.
+ * @returns The sidebar's list.
+ */
 export const structure: StructureResolver = S =>
   S.list()
     .title('Content')

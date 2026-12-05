@@ -1,5 +1,5 @@
-import { HOME_QUERY } from '~/queries/home';
 import type { HOME_QUERY_RESULT } from '@repo/sanity';
+import { HOME_QUERY } from '~/queries/home';
 
 
 /**

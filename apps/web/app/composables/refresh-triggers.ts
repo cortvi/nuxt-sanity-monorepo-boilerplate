@@ -1,6 +1,8 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 
+const DEFAULT_DELAY = 200; // ms
+
 /**
  * Refreshes ScrollTrigger after a delay. Scrolling is blocked (`isRefreshingGsap`)
  * until then, and calling it again replaces the pending refresh.
@@ -12,7 +14,7 @@ export const useRefreshTriggers = (delay?: number, callback?: () => void) =>
   const siteState = useSiteState();
   siteState.isRefreshingGsap.value = true;
 
-  useTimeout('refresh-triggers', delay ?? 200, () =>
+  useTimeout('refresh-triggers', delay ?? DEFAULT_DELAY, () =>
   {
     ScrollTrigger.refresh();
     siteState.isRefreshingGsap.value = false;
@@ -53,8 +55,14 @@ export const useRefreshTriggersOnImageLoad = (root: HTMLElement) =>
   };
   pending.forEach(img =>
   {
-    img.addEventListener('load', onDone, { once: true, signal });
-    img.addEventListener('error', onDone, { once: true, signal });
+    img.addEventListener('load', onDone, {
+      once: true,
+      signal,
+    });
+    img.addEventListener('error', onDone, {
+      once: true,
+      signal,
+    });
   });
 
   // Also called outside setup (e.g. from GSAP contexts), where there is no component:

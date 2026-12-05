@@ -2,9 +2,17 @@ import type { RuleDef } from 'sanity';
 import { locales } from '@repo/sanity';
 
 
-export type LocaleItem<T> = { _key: string, language?: string | null, value?: T | null };
+export type LocaleItem<T> = {
+  _key: string
+  language?: string | null
+  value?: T | null
+};
 
-/** Whether `value` is a row of an internationalized array */
+/**
+ * Whether `value` is a row of an internationalized array.
+ * @param value - The value to check.
+ * @returns `true` when it is a row.
+ */
 export const isLocaleItem = (value: unknown): value is LocaleItem<unknown> =>
   typeof value === 'object' &&
   value !== null &&
@@ -24,7 +32,14 @@ export const pickLocaleValue = (items: unknown, language?: string | null) =>
   if (isLocaleItem(item) && typeof item.value === 'string') return item.value;
 };
 
-/** Validates each locale of a localized field, flagging the input of every failing locale */
+/**
+ * Validates each locale of a localized field, flagging the input of every failing locale.
+ * @param rule - The field's validation rule.
+ * @param predicate - Whether the value of a locale is valid.
+ * @param message - The error message, prefixed with the locale.
+ * @param level - How severe a failure is. Defaults to `'error'`.
+ * @returns The rule with the validation added.
+ */
 export const localeValidation = <R extends RuleDef<R>, T>(
   rule: R,
   predicate: (value?: T) => boolean,
@@ -47,7 +62,11 @@ export const localeValidation = <R extends RuleDef<R>, T>(
   })[level]();
 };
 
-/** Validation for localized fields that are required in every locale */
+/**
+ * Validation for localized fields that are required in every locale.
+ * @param rule - The field's validation rule.
+ * @returns The rule with the validation added.
+ */
 export const requiredInAllLocales = <R extends RuleDef<R>, T>(rule: R) =>
 {
   return localeValidation(

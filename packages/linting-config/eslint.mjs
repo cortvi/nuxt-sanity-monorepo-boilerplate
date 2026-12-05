@@ -1,5 +1,6 @@
 // @ts-check
 import stylistic from '@stylistic/eslint-plugin';
+import harness from './harness.mjs';
 
 
 export default [
@@ -51,10 +52,6 @@ export default [
         generics: 'always-multiline',
         tuples: 'always-multiline',
       }],
-      '@stylistic/brace-style': ['off'],
-      // New in v6's preset: forces one item per line and a closing bracket glued to the last
-      // one. The codebase keeps `)` on its own line and short lists on one line:
-      '@stylistic/list-style': ['off'],
       '@stylistic/max-statements-per-line': ['off'],
       '@stylistic/operator-linebreak': ['error', 'after'],
       '@stylistic/arrow-parens': ['error', 'as-needed'],
@@ -75,4 +72,5 @@ export default [
       'vue/enforce-style-attribute': ['error', { allow: ['plain'] }],
     },
   },
+  ...harness,
 ];

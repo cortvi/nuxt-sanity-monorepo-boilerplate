@@ -36,7 +36,10 @@ const addSplitAnimation = (self: SplitText) =>
   // Same as the default state in CSS (`translate` in `text-mask.scss`, which must match
   // `ANIM_PROPS.hiddenYPercent`). `y` is set too, because GSAP reads the CSS `translate`
   // as pixels in `y` and would add it to `yPercent`:
-  gsap.set(targets, { yPercent: ANIM_PROPS.hiddenYPercent, y: 0 });
+  gsap.set(targets, {
+    yPercent: ANIM_PROPS.hiddenYPercent,
+    y: 0,
+  });
 
   timeline = gsap.timeline({
     paused: true,
@@ -78,7 +81,10 @@ const isControlled = computed(() => props.state !== undefined);
 const isReduced = useReducedMotion();
 const isWords = computed(() => props.by === 'words');
 // Before `useGsap`, so the split copy is already stamped when it is split:
-const { removeTabStops } = useSplitCopy({ hidden, split });
+const { removeTabStops } = useSplitCopy({
+  hidden,
+  split,
+});
 // Shared by the trigger and the timeline `addSplitAnimation` builds:
 const ANIM_PROPS = {
   start: 'top bottom+=100',
@@ -86,8 +92,14 @@ const ANIM_PROPS = {
   ease: 'power3.out',
   // The default state, the same as `translate` in `text-mask.scss`:
   hiddenYPercent: 110,
-  words: { duration: 0.75, stagger: 0.05 },
-  lines: { duration: 0.9, stagger: 0.12 },
+  words: {
+    duration: 0.75,
+    stagger: 0.05,
+  },
+  lines: {
+    duration: 0.9,
+    stagger: 0.12,
+  },
 };
 
 

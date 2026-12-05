@@ -8,9 +8,19 @@ export const home = defineType({
   name: 'home',
   icon: HomeIcon,
   groups: [
-    { ...ALL_FIELDS_GROUP, hidden: true },
-    { name: 'content', title: 'Content', default: true },
-    { name: 'settings', title: 'Settings' },
+    {
+      ...ALL_FIELDS_GROUP,
+      hidden: true,
+    },
+    {
+      name: 'content',
+      title: 'Content',
+      default: true,
+    },
+    {
+      name: 'settings',
+      title: 'Settings',
+    },
   ],
   fields: [
     defineField({

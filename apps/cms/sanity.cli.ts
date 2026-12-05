@@ -3,7 +3,10 @@ import { dataset, projectId } from './studio/env';
 
 
 export default defineCliConfig({
-  api: { projectId, dataset },
+  api: {
+    projectId,
+    dataset,
+  },
   deployment: {
     autoUpdates: true,
   },

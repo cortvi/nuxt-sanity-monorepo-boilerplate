@@ -1,6 +1,6 @@
 // @ts-check
-import withNuxt from './.nuxt/eslint.config.mjs';
 import baseConfig from '@repo/linting-config/eslint';
+import withNuxt from './.nuxt/eslint.config.mjs';
 
 
 export default withNuxt(
@@ -30,8 +30,6 @@ export default withNuxt(
       'vue/html-quotes': ['error', 'double'],
       'vue/mustache-interpolation-spacing': ['error', 'always'],
       'vue/no-spaces-around-equal-signs-in-attribute': ['error'],
-      'vue/html-self-closing': ['off'],
-      'vue/attributes-order': ['off'],
       'vue/multi-word-component-names': ['off'],
 
       '@typescript-eslint/no-explicit-any': ['warn'],

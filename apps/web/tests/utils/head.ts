@@ -38,7 +38,10 @@ export const snapshotFromHtml = (html: string): HeadSnapshot =>
       if (!name) throw new Error(`Unreadable attribute in <${tag}${raw}>`);
       attrs[name] = value ?? '';
     }
-    return { tag, attrs };
+    return {
+      tag,
+      attrs,
+    };
   });
   const values = (tag: string, key: string, value: string, read: string) =>
     elements

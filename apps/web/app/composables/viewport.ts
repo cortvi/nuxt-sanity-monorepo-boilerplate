@@ -1,6 +1,15 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 
+// The server has no window, so these phone-sized values stand in for it:
+const SERVER_WIDTH = 430;
+const SERVER_HEIGHT = 932;
+// A `vh` is 1% of the window height:
+const VH_FRACTION = 0.01;
+// The window width up to which it counts as mobile:
+const MOBILE_BREAKPOINT = 900;
+
+
 /**
  * Viewport size, breakpoint helpers, and the `--vh` and `--header-height` CSS variables.
  * WARNING: These values must be used only on client-side: read them in `onMounted` or
@@ -25,7 +34,7 @@ export const useViewport = () =>
       if (!_width.value)
       {
         if (import.meta.client) _width.value = window.innerWidth;
-        else _width.value = 430;
+        else _width.value = SERVER_WIDTH;
       }
       return _width.value;
     },
@@ -37,7 +46,7 @@ export const useViewport = () =>
       if (!_height.value)
       {
         if (import.meta.client) _height.value = window.innerHeight;
-        else _height.value = 932;
+        else _height.value = SERVER_HEIGHT;
       }
       return _height.value;
     },
@@ -73,10 +82,10 @@ export const useViewport = () =>
       {
         if (import.meta.client)
         {
-          _vh.value = window.innerHeight * 0.01;
+          _vh.value = window.innerHeight * VH_FRACTION;
           document.documentElement.style.setProperty('--vh', `${vh.value}px`);
         }
-        else _vh.value = 932 * 0.01;
+        else _vh.value = SERVER_HEIGHT * VH_FRACTION;
       }
       return _vh.value;
     },
@@ -107,11 +116,16 @@ export const useViewport = () =>
   const isDesktop = computed(() => !isMobile.value);
 
 
-  const isThin = (w?: number) => width.value <= (w ?? 900);
+  const isThin = (w?: number) => width.value <= (w ?? MOBILE_BREAKPOINT);
   const isShort = (h: number) => height.value <= h;
   const remToPx = (remAmount: number) => remAmount * rem.value;
 
-  /** Desktop first (window.width <= options.key) */
+  /**
+   * Desktop first (window.width <= options.key)
+   * @param fallback - The value when the window is wider than every key.
+   * @param options - The values by breakpoint width.
+   * @returns The value of the narrowest breakpoint the window fits in, or `fallback`.
+   */
   const selectFrom = <T>(fallback: T, options: Record<number, T>) =>
   {
     for (const key of Object.keys(options))
@@ -121,7 +135,8 @@ export const useViewport = () =>
     }
     return fallback;
   };
-  const select = <T>(desktop: T, mobile: T) => selectFrom(desktop, { 900: mobile });
+  const select = <T>(desktop: T, mobile: T) =>
+    selectFrom(desktop, { [MOBILE_BREAKPOINT]: mobile });
 
   const onChange = () =>
   {
@@ -149,9 +164,19 @@ export const useViewport = () =>
 
 
   return {
-    width, height, rem, vh, headerHeight,
-    isTouch, isMobile, isMobileOrTouch, isDesktop,
-    isThin, isShort, remToPx,
-    selectFrom, select,
+    width,
+    height,
+    rem,
+    vh,
+    headerHeight,
+    isTouch,
+    isMobile,
+    isMobileOrTouch,
+    isDesktop,
+    isThin,
+    isShort,
+    remToPx,
+    selectFrom,
+    select,
   };
 };

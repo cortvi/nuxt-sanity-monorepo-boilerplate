@@ -21,7 +21,10 @@ export type MediaVideo = { type: 'video' } & MediaVideoData;
 export type MediaAsset = (MediaImage | MediaVideo);
 
 
-export type ImageSize = { width?: number, height?: number };
+export type ImageSize = {
+  width?: number
+  height?: number
+};
 export type MediaImageProps = MediaImage & {
   responsive?: {
     default: ImageSize

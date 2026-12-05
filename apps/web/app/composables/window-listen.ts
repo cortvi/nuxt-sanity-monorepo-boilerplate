@@ -2,6 +2,7 @@
  * Listens to a window event while the component is mounted.
  * @param event - The window event.
  * @param callback - Called on every event, and once on mount unless skipped.
+ * @param options - Optional settings.
  * @param options.skipMountedCall - Don't call `callback` on mount.
  */
 export const useWindowListen = (

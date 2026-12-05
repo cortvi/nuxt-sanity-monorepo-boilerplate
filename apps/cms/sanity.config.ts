@@ -20,7 +20,10 @@ export default defineConfig({
   plugins: [
     structureTool({ structure }),
     internationalizedArray({
-      languages: locales.map(({ id, title }) => ({ id, title })),
+      languages: locales.map(({ id, title }) => ({
+        id,
+        title,
+      })),
       defaultLanguages: locales.map(({ id }) => id),
       fieldTypes: localeFieldTypes,
       languageFilter: {

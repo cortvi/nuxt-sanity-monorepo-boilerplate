@@ -25,6 +25,7 @@ const FOCUS_CLASS = 'is-focus-visible';
  * The slot content is rendered twice, so it must be plain markup (text, inline elements,
  * links), not stateful components: each copy would have its own state. Browser APIs
  * are only touched once mounted, and the listeners are removed on unmount.
+ * @param options - The two copies of the content.
  * @param options.hidden - The visually hidden copy.
  * @param options.split - The copy SplitText splits.
  * @returns `removeTabStops`, to call again after SplitText splits (it keeps the

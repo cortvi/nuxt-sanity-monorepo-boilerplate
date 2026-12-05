@@ -65,7 +65,10 @@ export default defineNuxtRouteMiddleware(async (to, from) =>
     nuxtApp.hook('app:error:cleared', ({ redirect }) =>
     {
       const path = router.resolve(redirect ?? router.currentRoute.value.fullPath).href;
-      reloadNuxtApp({ path, force: true });
+      reloadNuxtApp({
+        path,
+        force: true,
+      });
     });
   }
   // When navigating to a new page:

@@ -1,3 +1,8 @@
+/**
+ * Whether a URL is served by the DatoCMS assets CDN.
+ * @param url - The URL to check.
+ * @returns `true` when it is a DatoCMS asset URL.
+ */
 export const isDatoImageUrl = (url: string) => url.startsWith('https://www.datocms-assets.com/');
 
 /**
@@ -14,16 +19,19 @@ export const isDatoImageUrl = (url: string) => url.startsWith('https://www.datoc
  * @param options.focalPoint - Focal point (0–1) used when cropping
  * @returns The URL with query parameters appended, or unchanged if SVG
  */
-export function toDatoImageUrl(
+export const toDatoImageUrl = (
   url: string,
   options: {
     width?: number
     height?: number
     fit?: 'crop' | 'fill' | 'scale'
     auto?: 'format' | 'compress'
-    focalPoint?: { x: number, y: number } | null
+    focalPoint?: {
+      x: number
+      y: number
+    } | null
   }
-): string
+): string =>
 {
   try
   {
@@ -62,4 +70,4 @@ export function toDatoImageUrl(
   {
     return url;
   }
-}
+};

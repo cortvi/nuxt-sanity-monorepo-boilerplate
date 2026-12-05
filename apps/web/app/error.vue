@@ -3,6 +3,10 @@ import '~/assets/scss/pages/error.scss';
 import type { NuxtError } from '#app';
 
 
+// The title when the error has no status:
+const FALLBACK_STATUS = 404;
+
+
 const props = defineProps<{
   error: NuxtError
 }>();
@@ -10,7 +14,7 @@ const props = defineProps<{
 
 onMounted(() => console.error(props.error));
 
-usePageMeta({ title: String(props.error.status || 404) });
+usePageMeta({ title: String(props.error.status || FALLBACK_STATUS) });
 </script>
 
 

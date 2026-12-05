@@ -9,6 +9,20 @@ import '~/assets/scss/components/media-asset.scss';
 import type { ImageSize, MediaAssetProps } from '~/types/components/media-asset';
 
 
+// Breakpoints added above the biggest one (unless `responsive.strict`), with how much the
+// size grows at each:
+const EXTRA_SIZES = [
+  {
+    breakpoint: 1599,
+    scale: 1.35,
+  },
+  {
+    breakpoint: 1999,
+    scale: 2.65,
+  },
+];
+
+
 const trackPictureLoad = () =>
 {
   const img = pictureRoot.value?.querySelector('img');
@@ -43,12 +57,13 @@ const tryPlayVideo = async () =>
 {
   if (!videoElement.value) return;
   const maxTries = 5;
+  const retryDelay = 100; // ms
   let tries = 0;
   while (tries < maxTries && videoElement.value.paused)
   {
     tries++;
     await videoElement.value.play();
-    await skipTime(100 * tries + 100);
+    await skipTime(retryDelay * tries + retryDelay);
   }
   if (tries === maxTries && videoElement.value.paused)
   {
@@ -85,10 +100,11 @@ const imageUrlGetter = computed<((size: ImageSize) => string) | undefined>(() =>
   if (url && url.split('?')[0]!.toLowerCase().endsWith('.svg')) return;
 
   if (source || (url && isSanityImageUrl(url)))
+  {
     return (size: ImageSize) => toSanityImageUrl(source ?? url!, size);
+  }
 
-  if (url && isDatoImageUrl(url))
-    return (size: ImageSize) => toDatoImageUrl(url, size);
+  if (url && isDatoImageUrl(url)) return (size: ImageSize) => toDatoImageUrl(url, size);
 
   return undefined;
 });
@@ -111,7 +127,10 @@ const responsive = computed(() =>
   {
     sources.push({
       breakpoint: Number(breakpoint),
-      url: urlGetter({ width, height }),
+      url: urlGetter({
+        width,
+        height,
+      }),
     });
   }
 
@@ -136,8 +155,7 @@ const responsive = computed(() =>
         }),
       });
     };
-    addSize(1599, 1.35);
-    addSize(1999, 2.65);
+    for (const { breakpoint, scale } of EXTRA_SIZES) addSize(breakpoint, scale);
   }
 
   sources.sort((a, b) =>
@@ -149,7 +167,10 @@ const responsive = computed(() =>
     height: props.responsive.default.height,
   });
 
-  return { sources, fallback };
+  return {
+    sources,
+    fallback,
+  };
 });
 const videoProps = computed(() =>
 {

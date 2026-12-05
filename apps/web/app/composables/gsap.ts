@@ -7,6 +7,7 @@ import { gsap } from 'gsap';
  * when the scope is lost and on unmount.
  * Keeps two separate contexts, one for `onMount` and one for `onReady`, so reverting
  * one doesn't undo the other's state.
+ * @param options - The scope, callbacks and sources of the contexts.
  * @param options.scope - Root element the contexts are scoped to. Nothing runs while
  * it is empty.
  * @param options.onMount - Called when the component is mounted, and again whenever
@@ -128,7 +129,8 @@ export const useGsap = (options: {
 
 
   // Cleanup on scope change:
-  watch(options.scope, () => {
+  watch(options.scope, () =>
+  {
     if (!options.scope.value) revert();
   });
   onUnmounted(() => revert());

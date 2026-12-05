@@ -68,7 +68,10 @@ let timeline: gsap.core.Timeline;
 const isControlled = computed(() => props.state !== undefined);
 const isReduced = useReducedMotion();
 // Before `useGsap`, so the split copy is already stamped when it is split:
-const { removeTabStops } = useSplitCopy({ hidden, split });
+const { removeTabStops } = useSplitCopy({
+  hidden,
+  split,
+});
 // Shared by the trigger, the timeline and the tweens `addSplitAnimation` adds:
 const ANIM_PROPS = {
   start: 'top bottom+=100',
