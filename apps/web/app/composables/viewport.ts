@@ -21,13 +21,14 @@ const MOBILE_BREAKPOINT = 900;
  */
 export const useViewport = () =>
 {
+  const scrollSmoother = useScrollSmoother();
+
   const _isFirstTime = useState('viewport-is-first-time', () => true);
   const _width = useState<number | undefined>('viewport-w');
   const _height = useState<number | undefined>('viewport-h');
   const _headerHeight = useState<number | undefined>('viewport-header-height');
   const _rem = useState<number | undefined>('viewport-rem');
   const _vh = useState<number | undefined>('viewport-vh');
-  const scrollSmoother = useScrollSmoother();
   const isMobile = ref(true);
   const pinType = ref<'fixed' | 'transform'>('fixed');
 
