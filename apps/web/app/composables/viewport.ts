@@ -15,8 +15,9 @@ const MOBILE_BREAKPOINT = 900;
  * WARNING: These values must be used only on client-side: read them in `onMounted` or
  * client callbacks, on the server they are placeholders.
  * @returns `width`, `height`, `rem`, `vh` and `headerHeight` (writable computeds);
- * `isTouch`, `isMobile`, `isMobileOrTouch` and `isDesktop`; the `isThin`, `isShort`
- * and `remToPx` helpers; and `select` and `selectFrom`, which pick a value by breakpoint.
+ * `isTouch`, `isMobile`, `isMobileOrTouch` and `isDesktop`; `pinType` for ScrollTrigger
+ * pins; the `isThin`, `isShort` and `remToPx` helpers; and `select` and `selectFrom`,
+ * which pick a value by breakpoint.
  */
 export const useViewport = () =>
 {
@@ -26,7 +27,9 @@ export const useViewport = () =>
   const _headerHeight = useState<number | undefined>('viewport-header-height');
   const _rem = useState<number | undefined>('viewport-rem');
   const _vh = useState<number | undefined>('viewport-vh');
+  const scrollSmoother = useScrollSmoother();
   const isMobile = ref(true);
+  const pinType = ref<'fixed' | 'transform'>('fixed');
 
   const width = computed({
     get: () =>
@@ -160,6 +163,7 @@ export const useViewport = () =>
       _isFirstTime.value = false;
     }
     isMobile.value = isThin();
+    pinType.value = isTouch.value && !scrollSmoother.value?.smooth() ? 'fixed' : 'transform';
   });
 
 
@@ -173,6 +177,7 @@ export const useViewport = () =>
     isMobile,
     isMobileOrTouch,
     isDesktop,
+    pinType,
     isThin,
     isShort,
     remToPx,
