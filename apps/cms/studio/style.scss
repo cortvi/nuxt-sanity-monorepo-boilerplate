@@ -39,7 +39,8 @@
 }
 
 // Hooks `data-ui` and `data-testid`: the field labels inside an array row are compact
-// pills beside their input:
+// pills beside their input. It matches any field named `value` inside an array item, so
+// array items other than the localized rows must not name a field `value`:
 [data-testid*='[_key=="'][data-testid$='"].value'] > [data-ui="FormRow"] > div
   > [data-ui="VStack"][data-level]:not(:has(
     > * > [data-ui="fieldHeaderContentBox"] [data-ui="Label"]
